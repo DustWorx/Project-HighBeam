@@ -10,7 +10,8 @@ Aktualizacja: 2026-11-27. Właściciel podejmuje decyzje projektowe; projektant 
 | --- | --- | --- |
 | Wymagania funkcjonalne i interfejs | Zapisane; pozostały parametry szczegółowe | [Wymagania](wymagania.md) |
 | A0: architektura i punkt pracy | Przyjęta podstawa prac | [Opis A0](elektronika-a0.md), powtarzalne obliczenia prądu i mocy |
-| A1: PWM i ochrona lokalna | W opracowaniu; wymaga poprawek | [Przegląd A1](sterowanie-a1.md), sieć połączeń i model DC |
+| A1: PWM i ochrona lokalna | W opracowaniu; wymaga poprawek | [Przegląd A1](sterowanie-a1.md), model DC i [analiza krótkich impulsów](pwm-i-dlawik-a1.md) |
+| A1: stopień mocy | W opracowaniu | [Kandydat dławika 22 µH i ocena progów prądowych](pwm-i-dlawik-a1.md#dławik-i-limit-prądu) |
 | Zamknięcie pełnego schematu elektrycznego | Do wykonania | Odbiornik, termika, ochrona zasilania, FLT/SS/OVP, kompensacja i części mocy muszą tworzyć spójny układ |
 | Schemat i biblioteki Fusion Electronics | Nie rozpoczęto | Zweryfikowane symbole, piny i obudowy; ERC; potwierdzony import |
 | PCB i pakiet produkcyjny | Nie rozpoczęto | Uzgodnione chłodzenie, obrys, mocowania i połączenia; DRC oraz przegląd produkcyjny |
@@ -37,7 +38,7 @@ Następnie powstają biblioteki i schemat Fusion/EAGLE. Wymiary odłożone przez
 
 ## Decyzje i dane jeszcze otwarte
 
-- Barwa i CRI: kandydat A0 to 5000 K / minimum 70 CRI; dokładny kod LED nie jest zatwierdzony.
+- Wybór LED. Najbliższa propozycja dla obecnego szeregu to Cree XP-G4 `XPGEWT-01-0000-00000HME3`, 5000 K, CRI min. 80, z DigiKey. Opcja z TME, cztery emitery Hongli `HL-LM-PPL-1001I80-80-5000K`, zmienia moduł LED i punkt pracy drivera. Wybór właściciela pozostaje otwarty.
 - Temperatury pracy, charakterystyka ograniczania oraz progi wyłączenia i powrotu.
 - Rzeczywiste warunki napięciowe na zaciskach lampy; 9–16 V pozostaje obwiednią studium.
 - Konstrukcja cieplna i mechaniczna, końcowy podział płytek oraz sposób montażu elementów z polami spodnimi.
