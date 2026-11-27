@@ -17,6 +17,8 @@ Stan: 2026-11-27. Poniższe wymagania pochodzą z rozmowy z właścicielem. Prop
 | REQ-011 | Wymiary są odłożone na etap rozmieszczenia; nie blokują wstępnego projektu elektrycznego. |
 | REQ-012 | Docelowo dostarczyć schemat, PCB, biblioteki, BOM i pliki produkcyjne nadające się do kontynuacji w Autodesk Fusion Electronics. |
 | REQ-013 | Na zakończenie dostarczyć parametry interfejsu lampy potrzebne do dostosowania ECU. Ochrona ECU, dzielnik ADC, firmware i diagnostyka ECU pozostają po stronie właściciela. |
+| REQ-014 | Po przerwaniu przewodu PWM zasilona lampa ma świecić pełną jasnością. Lokalne ograniczenia i zabezpieczenia zachowują pierwszeństwo. Decyzja właściciela: 2026-11-27. |
+| REQ-015 | Przy przegrzewaniu modułu LED stopniowo ograniczać prąd, a przy dalszym wzroście temperatury wyłączyć LED. Automatycznie wznowić pracę po ostygnięciu. Progi i charakterystyka pozostają do wyliczenia i uzgodnienia. Decyzja właściciela: 2026-11-27. |
 
 ## Parametry jeszcze nieustalone
 
@@ -24,6 +26,6 @@ Stan: 2026-11-27. Poniższe wymagania pochodzą z rozmowy z właścicielem. Prop
 - Rzeczywisty zakres napięcia i warunki przejściowe na zaciskach lampy. W A0 policzono roboczo pracę ustaloną przy 9–16 V, bez deklarowania odporności na przepięcia.
 - Końcowe wypełnienia PWM dla trzech trybów.
 - Radiator, temperatura otoczenia, mocowanie, podłoże LED, uszczelnienie i końcowy obrys.
-- Oczekiwane zachowanie po przerwaniu przewodu PWM. Przy bezpośrednim aktywnym wysokim DIM i lokalnym pull-upie jest to pełna jasność, dopóki lampa pozostaje zasilona i nie ogranicza jej ochrona termiczna.
+- Temperatury rozpoczęcia ograniczania prądu, awaryjnego wyłączenia i ponownego uruchomienia. Czujnik na płytce nie mierzy bezpośrednio temperatury złącza LED.
 
 Żaden z tych parametrów nie jest zastępowany założeniami dotyczącymi seryjnego motocykla.
