@@ -1,0 +1,560 @@
+{
+  "revision": "A1-control",
+  "status": "DC model; not hardware or transient verification",
+  "design_ready_for_cad": false,
+  "nominal_thresholds": {
+    "thermal_trip_c": 109.61484515108168,
+    "thermal_resume_c": 99.21316843479872,
+    "input_ov_trip_v": 18.57573688402772,
+    "input_ov_resume_v": 17.05057143047452,
+    "input_uv_trip_v": 7.715518223121762,
+    "input_uv_resume_v": 8.333289915695786
+  },
+  "study_spread": {
+    "thermal_trip_c": {
+      "min": 104.03303877450526,
+      "max": 116.42292161472142
+    },
+    "thermal_resume_c": {
+      "min": 94.92899131029844,
+      "max": 105.52133668214083
+    },
+    "input_ov_trip_v": {
+      "min": 17.85866766050458,
+      "max": 19.31312381848693
+    },
+    "input_ov_resume_v": {
+      "min": 16.402591105550528,
+      "max": 17.90740032866597
+    },
+    "input_uv_trip_v": {
+      "min": 7.4105563666671515,
+      "max": 8.020496191456914
+    },
+    "input_uv_resume_v": {
+      "min": 7.937787802889943,
+      "max": 8.653802083805203
+    }
+  },
+  "deterministic_checks": [
+    {
+      "test": "normal_DC",
+      "temperature_c": -20,
+      "input_v": 9,
+      "vref_v": 4.77,
+      "pass": true
+    },
+    {
+      "test": "normal_DC",
+      "temperature_c": -20,
+      "input_v": 9,
+      "vref_v": 4.96,
+      "pass": true
+    },
+    {
+      "test": "normal_DC",
+      "temperature_c": -20,
+      "input_v": 9,
+      "vref_v": 5.15,
+      "pass": true
+    },
+    {
+      "test": "normal_DC",
+      "temperature_c": -20,
+      "input_v": 12,
+      "vref_v": 4.77,
+      "pass": true
+    },
+    {
+      "test": "normal_DC",
+      "temperature_c": -20,
+      "input_v": 12,
+      "vref_v": 4.96,
+      "pass": true
+    },
+    {
+      "test": "normal_DC",
+      "temperature_c": -20,
+      "input_v": 12,
+      "vref_v": 5.15,
+      "pass": true
+    },
+    {
+      "test": "normal_DC",
+      "temperature_c": -20,
+      "input_v": 16,
+      "vref_v": 4.77,
+      "pass": true
+    },
+    {
+      "test": "normal_DC",
+      "temperature_c": -20,
+      "input_v": 16,
+      "vref_v": 4.96,
+      "pass": true
+    },
+    {
+      "test": "normal_DC",
+      "temperature_c": -20,
+      "input_v": 16,
+      "vref_v": 5.15,
+      "pass": true
+    },
+    {
+      "test": "normal_DC",
+      "temperature_c": 25,
+      "input_v": 9,
+      "vref_v": 4.77,
+      "pass": true
+    },
+    {
+      "test": "normal_DC",
+      "temperature_c": 25,
+      "input_v": 9,
+      "vref_v": 4.96,
+      "pass": true
+    },
+    {
+      "test": "normal_DC",
+      "temperature_c": 25,
+      "input_v": 9,
+      "vref_v": 5.15,
+      "pass": true
+    },
+    {
+      "test": "normal_DC",
+      "temperature_c": 25,
+      "input_v": 12,
+      "vref_v": 4.77,
+      "pass": true
+    },
+    {
+      "test": "normal_DC",
+      "temperature_c": 25,
+      "input_v": 12,
+      "vref_v": 4.96,
+      "pass": true
+    },
+    {
+      "test": "normal_DC",
+      "temperature_c": 25,
+      "input_v": 12,
+      "vref_v": 5.15,
+      "pass": true
+    },
+    {
+      "test": "normal_DC",
+      "temperature_c": 25,
+      "input_v": 16,
+      "vref_v": 4.77,
+      "pass": true
+    },
+    {
+      "test": "normal_DC",
+      "temperature_c": 25,
+      "input_v": 16,
+      "vref_v": 4.96,
+      "pass": true
+    },
+    {
+      "test": "normal_DC",
+      "temperature_c": 25,
+      "input_v": 16,
+      "vref_v": 5.15,
+      "pass": true
+    },
+    {
+      "test": "normal_DC",
+      "temperature_c": 60,
+      "input_v": 9,
+      "vref_v": 4.77,
+      "pass": true
+    },
+    {
+      "test": "normal_DC",
+      "temperature_c": 60,
+      "input_v": 9,
+      "vref_v": 4.96,
+      "pass": true
+    },
+    {
+      "test": "normal_DC",
+      "temperature_c": 60,
+      "input_v": 9,
+      "vref_v": 5.15,
+      "pass": true
+    },
+    {
+      "test": "normal_DC",
+      "temperature_c": 60,
+      "input_v": 12,
+      "vref_v": 4.77,
+      "pass": true
+    },
+    {
+      "test": "normal_DC",
+      "temperature_c": 60,
+      "input_v": 12,
+      "vref_v": 4.96,
+      "pass": true
+    },
+    {
+      "test": "normal_DC",
+      "temperature_c": 60,
+      "input_v": 12,
+      "vref_v": 5.15,
+      "pass": true
+    },
+    {
+      "test": "normal_DC",
+      "temperature_c": 60,
+      "input_v": 16,
+      "vref_v": 4.77,
+      "pass": true
+    },
+    {
+      "test": "normal_DC",
+      "temperature_c": 60,
+      "input_v": 16,
+      "vref_v": 4.96,
+      "pass": true
+    },
+    {
+      "test": "normal_DC",
+      "temperature_c": 60,
+      "input_v": 16,
+      "vref_v": 5.15,
+      "pass": true
+    },
+    {
+      "test": "normal_DC",
+      "temperature_c": 90,
+      "input_v": 9,
+      "vref_v": 4.77,
+      "pass": true
+    },
+    {
+      "test": "normal_DC",
+      "temperature_c": 90,
+      "input_v": 9,
+      "vref_v": 4.96,
+      "pass": true
+    },
+    {
+      "test": "normal_DC",
+      "temperature_c": 90,
+      "input_v": 9,
+      "vref_v": 5.15,
+      "pass": true
+    },
+    {
+      "test": "normal_DC",
+      "temperature_c": 90,
+      "input_v": 12,
+      "vref_v": 4.77,
+      "pass": true
+    },
+    {
+      "test": "normal_DC",
+      "temperature_c": 90,
+      "input_v": 12,
+      "vref_v": 4.96,
+      "pass": true
+    },
+    {
+      "test": "normal_DC",
+      "temperature_c": 90,
+      "input_v": 12,
+      "vref_v": 5.15,
+      "pass": true
+    },
+    {
+      "test": "normal_DC",
+      "temperature_c": 90,
+      "input_v": 16,
+      "vref_v": 4.77,
+      "pass": true
+    },
+    {
+      "test": "normal_DC",
+      "temperature_c": 90,
+      "input_v": 16,
+      "vref_v": 4.96,
+      "pass": true
+    },
+    {
+      "test": "normal_DC",
+      "temperature_c": 90,
+      "input_v": 16,
+      "vref_v": 5.15,
+      "pass": true
+    },
+    {
+      "test": "sensor_open",
+      "initial_state": true,
+      "vref_v": 4.77,
+      "pass": true
+    },
+    {
+      "test": "sensor_open",
+      "initial_state": true,
+      "vref_v": 5.15,
+      "pass": true
+    },
+    {
+      "test": "sensor_open",
+      "initial_state": false,
+      "vref_v": 4.77,
+      "pass": true
+    },
+    {
+      "test": "sensor_open",
+      "initial_state": false,
+      "vref_v": 5.15,
+      "pass": true
+    },
+    {
+      "test": "sensor_short",
+      "initial_state": true,
+      "vref_v": 4.77,
+      "pass": true
+    },
+    {
+      "test": "sensor_short",
+      "initial_state": true,
+      "vref_v": 5.15,
+      "pass": true
+    },
+    {
+      "test": "sensor_short",
+      "initial_state": false,
+      "vref_v": 4.77,
+      "pass": true
+    },
+    {
+      "test": "sensor_short",
+      "initial_state": false,
+      "vref_v": 5.15,
+      "pass": true
+    }
+  ],
+  "monte_carlo_cases": 250,
+  "random_seed": 20261127,
+  "foldback_table": [
+    {
+      "temperature_c": 25,
+      "ntc_ohm_beta_approx": 100000.0,
+      "sense_v": 2.393502802722007,
+      "foldback_output_v": 4.95,
+      "iadj_v": 1.3971830985915492,
+      "current_before_hard_cut_a": 0.9072617523321748,
+      "hard_fault_in_healthy_state": false,
+      "ntc_self_heating_w": 5.7288556666381025e-05
+    },
+    {
+      "temperature_c": 60,
+      "ntc_ohm_beta_approx": 21892.024676327484,
+      "sense_v": 0.88689775901131,
+      "foldback_output_v": 3.3561694400139146,
+      "iadj_v": 1.3971830985915492,
+      "current_before_hard_cut_a": 0.9072617523321748,
+      "hard_fault_in_healthy_state": false,
+      "ntc_self_heating_w": 3.593032835331329e-05
+    },
+    {
+      "temperature_c": 70,
+      "ntc_ohm_beta_approx": 15014.620463246756,
+      "sense_v": 0.6477816120968403,
+      "foldback_output_v": 1.914095984553908,
+      "iadj_v": 1.3971830985915492,
+      "current_before_hard_cut_a": 0.9072617523321748,
+      "hard_fault_in_healthy_state": false,
+      "ntc_self_heating_w": 2.7947494110686467e-05
+    },
+    {
+      "temperature_c": 75,
+      "ntc_ohm_beta_approx": 12535.931561581343,
+      "sense_v": 0.5538051437852897,
+      "foldback_output_v": 1.3473380631892724,
+      "iadj_v": 1.3971830985915492,
+      "current_before_hard_cut_a": 0.9072617523321748,
+      "hard_fault_in_healthy_state": false,
+      "ntc_self_heating_w": 2.446568376481761e-05
+    },
+    {
+      "temperature_c": 80,
+      "ntc_ohm_beta_approx": 10520.04723138778,
+      "sense_v": 0.4739876973905378,
+      "foldback_output_v": 0.8659710697271155,
+      "iadj_v": 1.0805189913593702,
+      "current_before_hard_cut_a": 0.7016357086749158,
+      "hard_fault_in_healthy_state": false,
+      "ntc_self_heating_w": 2.1355829715979978e-05
+    },
+    {
+      "temperature_c": 85,
+      "ntc_ohm_beta_approx": 8871.655346585972,
+      "sense_v": 0.4063234118872954,
+      "foldback_output_v": 0.45789795853820103,
+      "iadj_v": 0.6903697933271141,
+      "current_before_hard_cut_a": 0.4482920735890351,
+      "hard_fault_in_healthy_state": false,
+      "ntc_self_heating_w": 1.8609685407951147e-05
+    },
+    {
+      "temperature_c": 90,
+      "ntc_ohm_beta_approx": 7516.743276992638,
+      "sense_v": 0.3490085655809715,
+      "foldback_output_v": 0.11224075584128745,
+      "iadj_v": 0.35989499180596624,
+      "current_before_hard_cut_a": 0.2336980466272508,
+      "hard_fault_in_healthy_state": false,
+      "ntc_self_heating_w": 1.6204754420935983e-05
+    },
+    {
+      "temperature_c": 95,
+      "ntc_ohm_beta_approx": 6397.492979758524,
+      "sense_v": 0.3004584124249213,
+      "foldback_output_v": 0.01,
+      "iadj_v": 0.26214498622124743,
+      "current_before_hard_cut_a": 0.17022401702678405,
+      "hard_fault_in_healthy_state": false,
+      "ntc_self_heating_w": 1.4111036601764518e-05
+    },
+    {
+      "temperature_c": 100,
+      "ntc_ohm_beta_approx": 5468.476783568979,
+      "sense_v": 0.2593034486755227,
+      "foldback_output_v": 0.01,
+      "iadj_v": 0.26214498622124743,
+      "current_before_hard_cut_a": 0.17022401702678405,
+      "hard_fault_in_healthy_state": false,
+      "ntc_self_heating_w": 1.2295613779882711e-05
+    },
+    {
+      "temperature_c": 105,
+      "ntc_ohm_beta_approx": 4693.803980047014,
+      "sense_v": 0.22437410105263547,
+      "foldback_output_v": 0.01,
+      "iadj_v": 0.26214498622124743,
+      "current_before_hard_cut_a": 0.17022401702678405,
+      "hard_fault_in_healthy_state": false,
+      "ntc_self_heating_w": 1.0725572997335526e-05
+    },
+    {
+      "temperature_c": 110,
+      "ntc_ohm_beta_approx": 4044.967150712096,
+      "sense_v": 0.19467988760891228,
+      "foldback_output_v": 0.01,
+      "iadj_v": 0.26214498622124743,
+      "current_before_hard_cut_a": 0.17022401702678405,
+      "hard_fault_in_healthy_state": true,
+      "ntc_self_heating_w": 9.36973212075321e-06
+    },
+    {
+      "temperature_c": 115,
+      "ntc_ohm_beta_approx": 3499.206807459073,
+      "sense_v": 0.16938686914908457,
+      "foldback_output_v": 0.01,
+      "iadj_v": 0.26214498622124743,
+      "current_before_hard_cut_a": 0.17022401702678405,
+      "hard_fault_in_healthy_state": true,
+      "ntc_self_heating_w": 8.199547217091622e-06
+    }
+  ],
+  "foldback_study_current_before_hard_cut_a": {
+    "75": {
+      "min": 0.7630347243717709,
+      "max": 0.9417850921316091
+    },
+    "80": {
+      "min": 0.4779001259687509,
+      "max": 0.9416357337879717
+    },
+    "85": {
+      "min": 0.23850791469393098,
+      "max": 0.7004356811302896
+    },
+    "90": {
+      "min": 0.11108351000090376,
+      "max": 0.4711722923561315
+    },
+    "95": {
+      "min": 0.11108351000090376,
+      "max": 0.28190211026709955
+    },
+    "100": {
+      "min": 0.11108351000090376,
+      "max": 0.28190211026709955
+    },
+    "105": {
+      "min": 0.11108351000090376,
+      "max": 0.28190211026709955
+    }
+  },
+  "cold_range_exploration": [
+    {
+      "temperature_c": -40,
+      "sense_v": 4.496245811115773,
+      "all_comparators_healthy": false
+    },
+    {
+      "temperature_c": -35,
+      "sense_v": 4.462630876444353,
+      "all_comparators_healthy": true
+    },
+    {
+      "temperature_c": -30,
+      "sense_v": 4.4163484348838,
+      "all_comparators_healthy": true
+    },
+    {
+      "temperature_c": -25,
+      "sense_v": 4.353967243041294,
+      "all_comparators_healthy": true
+    },
+    {
+      "temperature_c": -20,
+      "sense_v": 4.271743698074581,
+      "all_comparators_healthy": true
+    }
+  ],
+  "reference_state_nodes": {
+    "GND": 0.0,
+    "VIN": 12,
+    "VREF5": 4.96,
+    "FAULT_OK": 4.633000598772478,
+    "OPEN_REF": 4.4684241823587705,
+    "OP_PLUS": 2.0545088435382035,
+    "OT_PLUS": 2.4259592925198397,
+    "OT_REF": 0.2610526315789473,
+    "OV_REF": 2.582523838036785,
+    "OV_SENSE": 1.6689847009735743,
+    "TS": 2.393502802722007,
+    "UV_REF": 1.2369077306733167,
+    "UV_SENSE": 1.8710163365708214
+  },
+  "receiver": {
+    "default_frequency_hz": 1000,
+    "minimum_high_and_low_target_us": 10,
+    "frequency_range_hz": [
+      100,
+      5000
+    ],
+    "pullup_ohm": 1000,
+    "max_normal_sink_current_budget_ma": 5.155155155155156,
+    "note": "Frequency range does not guarantee 1 percent duty at 5kHz; wire capacitance, clamp and LED-current transient still require validation."
+  },
+  "limitations": [
+    "Monte Carlo is not a guaranteed worst-case proof.",
+    "Beta is an approximate study model with 5 percent envelope, not the manufacturer full R/T curve.",
+    "Foldback diode VF, op amp offset and low swing are study parameters; the diode curve, driver current error and thermal lag are not covered.",
+    "DC model assumes controller bias rails are established. It does not prove startup sequencing or protection reaction time.",
+    "Shared fault-bus feedback couples protection hysteresis; all channels were solved together.",
+    "Input clamp behavior, capacitance, leakage and fault-energy ratings are not validated here.",
+    "The NTC senses the board, not the LED junction.",
+    "The nominal cold exploration reports a false open-sensor fault at -40 C; this is an open design issue, not a passing test.",
+    "Provisional 110/100 C board thresholds are not accepted thermal limits; reconcile them with the junction-temperature goal.",
+    "Comparator VOL to logic VT- margin is small and needs verification at actual supply, loading and temperature."
+  ]
+}
