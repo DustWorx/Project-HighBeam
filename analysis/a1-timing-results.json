@@ -1,0 +1,374 @@
+{
+  "status": "A1 engineering study, not hardware or driver transient verification",
+  "receiver": {
+    "pullup_ohm": 1000,
+    "series_ohm": 4700,
+    "filter_installed_cap_pf": 47,
+    "assumed_low_v": 0.3,
+    "rising_threshold_v": 3.6,
+    "falling_threshold_v": 1,
+    "cases": [
+      {
+        "effective_high_v": 3.8,
+        "wire_cap_pf": 200,
+        "filter_cap_pf": 100,
+        "rise_to_threshold_us": 1.9431,
+        "fall_from_steady_high_to_threshold_us": 0.7564,
+        "pulses": [
+          {
+            "command_high_us": 2,
+            "input_volts_at_end": 3.6176,
+            "crosses_rising_threshold": true,
+            "modeled_logic_high_us": 0.7882
+          },
+          {
+            "command_high_us": 10,
+            "input_volts_at_end": 3.8,
+            "crosses_rising_threshold": true,
+            "modeled_logic_high_us": 8.8133
+          },
+          {
+            "command_high_us": 20,
+            "input_volts_at_end": 3.8,
+            "crosses_rising_threshold": true,
+            "modeled_logic_high_us": 18.8133
+          }
+        ]
+      },
+      {
+        "effective_high_v": 3.8,
+        "wire_cap_pf": 200,
+        "filter_cap_pf": 400,
+        "rise_to_threshold_us": 6.8021,
+        "fall_from_steady_high_to_threshold_us": 3.0257,
+        "pulses": [
+          {
+            "command_high_us": 2,
+            "input_volts_at_end": 2.2121,
+            "crosses_rising_threshold": false,
+            "modeled_logic_high_us": 0
+          },
+          {
+            "command_high_us": 10,
+            "input_volts_at_end": 3.7497,
+            "crosses_rising_threshold": true,
+            "modeled_logic_high_us": 6.1964
+          },
+          {
+            "command_high_us": 20,
+            "input_volts_at_end": 3.7993,
+            "crosses_rising_threshold": true,
+            "modeled_logic_high_us": 16.2233
+          }
+        ]
+      },
+      {
+        "effective_high_v": 3.8,
+        "wire_cap_pf": 500,
+        "filter_cap_pf": 100,
+        "rise_to_threshold_us": 2.5727,
+        "fall_from_steady_high_to_threshold_us": 0.7564,
+        "pulses": [
+          {
+            "command_high_us": 2,
+            "input_volts_at_end": 3.3781,
+            "crosses_rising_threshold": false,
+            "modeled_logic_high_us": 0
+          },
+          {
+            "command_high_us": 10,
+            "input_volts_at_end": 3.8,
+            "crosses_rising_threshold": true,
+            "modeled_logic_high_us": 8.1837
+          },
+          {
+            "command_high_us": 20,
+            "input_volts_at_end": 3.8,
+            "crosses_rising_threshold": true,
+            "modeled_logic_high_us": 18.1837
+          }
+        ]
+      },
+      {
+        "effective_high_v": 3.8,
+        "wire_cap_pf": 500,
+        "filter_cap_pf": 400,
+        "rise_to_threshold_us": 7.2599,
+        "fall_from_steady_high_to_threshold_us": 3.0257,
+        "pulses": [
+          {
+            "command_high_us": 2,
+            "input_volts_at_end": 1.9913,
+            "crosses_rising_threshold": false,
+            "modeled_logic_high_us": 0
+          },
+          {
+            "command_high_us": 10,
+            "input_volts_at_end": 3.7366,
+            "crosses_rising_threshold": true,
+            "modeled_logic_high_us": 5.7315
+          },
+          {
+            "command_high_us": 20,
+            "input_volts_at_end": 3.799,
+            "crosses_rising_threshold": true,
+            "modeled_logic_high_us": 15.7653
+          }
+        ]
+      },
+      {
+        "effective_high_v": 3.8,
+        "wire_cap_pf": 1000,
+        "filter_cap_pf": 100,
+        "rise_to_threshold_us": 3.8343,
+        "fall_from_steady_high_to_threshold_us": 0.7564,
+        "pulses": [
+          {
+            "command_high_us": 2,
+            "input_volts_at_end": 2.8497,
+            "crosses_rising_threshold": false,
+            "modeled_logic_high_us": 0
+          },
+          {
+            "command_high_us": 10,
+            "input_volts_at_end": 3.799,
+            "crosses_rising_threshold": true,
+            "modeled_logic_high_us": 6.922
+          },
+          {
+            "command_high_us": 20,
+            "input_volts_at_end": 3.8,
+            "crosses_rising_threshold": true,
+            "modeled_logic_high_us": 16.9222
+          }
+        ]
+      },
+      {
+        "effective_high_v": 3.8,
+        "wire_cap_pf": 1000,
+        "filter_cap_pf": 400,
+        "rise_to_threshold_us": 8.1441,
+        "fall_from_steady_high_to_threshold_us": 3.0257,
+        "pulses": [
+          {
+            "command_high_us": 2,
+            "input_volts_at_end": 1.649,
+            "crosses_rising_threshold": false,
+            "modeled_logic_high_us": 0
+          },
+          {
+            "command_high_us": 10,
+            "input_volts_at_end": 3.7037,
+            "crosses_rising_threshold": true,
+            "modeled_logic_high_us": 4.8292
+          },
+          {
+            "command_high_us": 20,
+            "input_volts_at_end": 3.7981,
+            "crosses_rising_threshold": true,
+            "modeled_logic_high_us": 14.8806
+          }
+        ]
+      },
+      {
+        "effective_high_v": 4.3,
+        "wire_cap_pf": 200,
+        "filter_cap_pf": 100,
+        "rise_to_threshold_us": 1.2513,
+        "fall_from_steady_high_to_threshold_us": 0.8192,
+        "pulses": [
+          {
+            "command_high_us": 2,
+            "input_volts_at_end": 4.0915,
+            "crosses_rising_threshold": true,
+            "modeled_logic_high_us": 1.5428
+          },
+          {
+            "command_high_us": 10,
+            "input_volts_at_end": 4.3,
+            "crosses_rising_threshold": true,
+            "modeled_logic_high_us": 9.5679
+          },
+          {
+            "command_high_us": 20,
+            "input_volts_at_end": 4.3,
+            "crosses_rising_threshold": true,
+            "modeled_logic_high_us": 19.5679
+          }
+        ]
+      },
+      {
+        "effective_high_v": 4.3,
+        "wire_cap_pf": 200,
+        "filter_cap_pf": 400,
+        "rise_to_threshold_us": 4.208,
+        "fall_from_steady_high_to_threshold_us": 3.2768,
+        "pulses": [
+          {
+            "command_high_us": 2,
+            "input_volts_at_end": 2.4852,
+            "crosses_rising_threshold": false,
+            "modeled_logic_high_us": 0
+          },
+          {
+            "command_high_us": 10,
+            "input_volts_at_end": 4.2425,
+            "crosses_rising_threshold": true,
+            "modeled_logic_high_us": 9.0416
+          },
+          {
+            "command_high_us": 20,
+            "input_volts_at_end": 4.2992,
+            "crosses_rising_threshold": true,
+            "modeled_logic_high_us": 19.0684
+          }
+        ]
+      },
+      {
+        "effective_high_v": 4.3,
+        "wire_cap_pf": 500,
+        "filter_cap_pf": 100,
+        "rise_to_threshold_us": 1.7113,
+        "fall_from_steady_high_to_threshold_us": 0.8192,
+        "pulses": [
+          {
+            "command_high_us": 2,
+            "input_volts_at_end": 3.8178,
+            "crosses_rising_threshold": true,
+            "modeled_logic_high_us": 1.0475
+          },
+          {
+            "command_high_us": 10,
+            "input_volts_at_end": 4.3,
+            "crosses_rising_threshold": true,
+            "modeled_logic_high_us": 9.1079
+          },
+          {
+            "command_high_us": 20,
+            "input_volts_at_end": 4.3,
+            "crosses_rising_threshold": true,
+            "modeled_logic_high_us": 19.1079
+          }
+        ]
+      },
+      {
+        "effective_high_v": 4.3,
+        "wire_cap_pf": 500,
+        "filter_cap_pf": 400,
+        "rise_to_threshold_us": 4.5893,
+        "fall_from_steady_high_to_threshold_us": 3.2768,
+        "pulses": [
+          {
+            "command_high_us": 2,
+            "input_volts_at_end": 2.2329,
+            "crosses_rising_threshold": false,
+            "modeled_logic_high_us": 0
+          },
+          {
+            "command_high_us": 10,
+            "input_volts_at_end": 4.2275,
+            "crosses_rising_threshold": true,
+            "modeled_logic_high_us": 8.6531
+          },
+          {
+            "command_high_us": 20,
+            "input_volts_at_end": 4.2989,
+            "crosses_rising_threshold": true,
+            "modeled_logic_high_us": 18.6869
+          }
+        ]
+      },
+      {
+        "effective_high_v": 4.3,
+        "wire_cap_pf": 1000,
+        "filter_cap_pf": 100,
+        "rise_to_threshold_us": 2.5218,
+        "fall_from_steady_high_to_threshold_us": 0.8192,
+        "pulses": [
+          {
+            "command_high_us": 2,
+            "input_volts_at_end": 3.2139,
+            "crosses_rising_threshold": false,
+            "modeled_logic_high_us": 0
+          },
+          {
+            "command_high_us": 10,
+            "input_volts_at_end": 4.2988,
+            "crosses_rising_threshold": true,
+            "modeled_logic_high_us": 8.2973
+          },
+          {
+            "command_high_us": 20,
+            "input_volts_at_end": 4.3,
+            "crosses_rising_threshold": true,
+            "modeled_logic_high_us": 18.2974
+          }
+        ]
+      },
+      {
+        "effective_high_v": 4.3,
+        "wire_cap_pf": 1000,
+        "filter_cap_pf": 400,
+        "rise_to_threshold_us": 5.2971,
+        "fall_from_steady_high_to_threshold_us": 3.2768,
+        "pulses": [
+          {
+            "command_high_us": 2,
+            "input_volts_at_end": 1.8418,
+            "crosses_rising_threshold": false,
+            "modeled_logic_high_us": 0
+          },
+          {
+            "command_high_us": 10,
+            "input_volts_at_end": 4.1899,
+            "crosses_rising_threshold": true,
+            "modeled_logic_high_us": 7.9272
+          },
+          {
+            "command_high_us": 20,
+            "input_volts_at_end": 4.2979,
+            "crosses_rising_threshold": true,
+            "modeled_logic_high_us": 17.9786
+          }
+        ]
+      }
+    ],
+    "missed_high_commands": [
+      {
+        "command_us": 2,
+        "count": 9,
+        "total_cases": 12
+      },
+      {
+        "command_us": 10,
+        "count": 0,
+        "total_cases": 12
+      },
+      {
+        "command_us": 20,
+        "count": 0,
+        "total_cases": 12
+      }
+    ]
+  },
+  "power_stage": {
+    "a0_steady_state_peak_a": 4.323,
+    "max_250mv_family_threshold_equivalent_a": 6.3425,
+    "max_700mv_family_threshold_equivalent_a": 17.2657,
+    "candidate": {
+      "mpn": "XAL1080-223MED",
+      "inductance_uh": 22,
+      "dcr_max_25c_milliohm": 24.5,
+      "current_at_20pct_l_drop_25c_a": 6.6,
+      "current_at_30pct_l_drop_25c_a": 9,
+      "rms_for_20c_rise_from_25c_a": 7.3
+    }
+  },
+  "limitations": [
+    "RC rise uses a fixed effective source voltage and constant capacitance; clamps, cold diode drop and leakage are not explicitly modeled.",
+    "RC fall assumes an ideal low level imposed instantly on the harness; trace timing after the Schmitt gate and LED pulse shape are outside the model.",
+    "Schmitt threshold values are conservative study assumptions for the local logic. This is not a statistical or worst-case component tolerance analysis.",
+    "The controller disables switching with DIM low. The high equivalent sense threshold is relevant to review of PWM transitions, not a steady off-state current.",
+    "Inductor current and inductance versus temperature, slope and blanking/filter delay at the PWM edge still need verification."
+  ]
+}
