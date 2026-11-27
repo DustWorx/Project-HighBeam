@@ -1,0 +1,46 @@
+# Status projektu HighBeam
+
+Aktualizacja: 2026-11-27. Właściciel podejmuje decyzje projektowe; projektant przygotowuje warianty, obliczenia i realizację. Publikowanie postępów w Git jest już autoryzowane.
+
+## Bieżący etap
+
+**A0 przyjęty jako podstawa dalszych prac. A1: roboczy projekt odbiornika PWM i lokalnych zabezpieczeń.** Schemat CAD i PCB jeszcze nie powstały.
+
+| Etap | Stan | Dowód / warunek zakończenia |
+| --- | --- | --- |
+| Wymagania funkcjonalne i interfejs | Zapisane; pozostały parametry szczegółowe | [Wymagania](wymagania.md) |
+| A0: architektura i punkt pracy | Przyjęta podstawa prac | [Opis A0](elektronika-a0.md), powtarzalne obliczenia prądu i mocy |
+| A1: PWM i ochrona lokalna | W opracowaniu; wymaga poprawek | [Przegląd A1](sterowanie-a1.md), sieć połączeń i model DC |
+| Zamknięcie pełnego schematu elektrycznego | Do wykonania | Odbiornik, termika, ochrona zasilania, FLT/SS/OVP, kompensacja i części mocy muszą tworzyć spójny układ |
+| Schemat i biblioteki Fusion Electronics | Nie rozpoczęto | Zweryfikowane symbole, piny i obudowy; ERC; potwierdzony import |
+| PCB i pakiet produkcyjny | Nie rozpoczęto | Uzgodnione chłodzenie, obrys, mocowania i połączenia; DRC oraz przegląd produkcyjny |
+| Prototyp i pomiary | Nie rozpoczęto | Uruchomienie z ograniczeniem prądu, PWM, termika, awarie i pomiary zakłóceń |
+
+## Decyzje właściciela
+
+| Data | Decyzja | Skutek |
+| --- | --- | --- |
+| 2026-11-27 | Kontynuacja wariantu A0 i zgoda na publikowanie w Git | A0 jest podstawą prac, nie zwolnieniem do produkcji |
+| 2026-11-27 | Przerwa przewodu PWM: pełna jasność | Zachowujemy aktywny wysoki DIM i lokalne podciąganie; ochrona lampy ma pierwszeństwo |
+| 2026-11-27 | Przegrzewanie: stopniowe ściemnianie oraz awaryjne wyłączenie z automatycznym powrotem | Zachowujemy regulację IADJ i osobne wymuszenie wyłączenia; temperatury pozostają otwarte |
+
+## Najbliższy rezultat prac
+
+Zamknąć projekt elektryczny A1 do przepisania do CAD. Obejmuje to:
+
+1. Usunięcie braków odbiornika PWM opisanych w przeglądzie A1, w tym wpływu pojemności zabezpieczeń i różnicy mas.
+2. Wyliczenie termiki na podstawie temperatury złącza LED oraz dobranie progów i reakcji na uszkodzenie czujnika.
+3. Zamknięcie ochrony wejścia lampy i powiązania FLT/SS/OVP z szeregowym MOSFET-em.
+4. Dobór konkretnego dławika, kondensatorów i kompensacji pętli; bilans strat.
+
+Następnie powstają biblioteki i schemat Fusion/EAGLE. Wymiary odłożone przez właściciela nie blokują obecnego etapu elektrycznego. Nie ma potrzeby ponownego uzgadniania konstrukcji ECU.
+
+## Decyzje i dane jeszcze otwarte
+
+- Barwa i CRI: kandydat A0 to 5000 K / minimum 70 CRI; dokładny kod LED nie jest zatwierdzony.
+- Temperatury pracy, charakterystyka ograniczania oraz progi wyłączenia i powrotu.
+- Rzeczywiste warunki napięciowe na zaciskach lampy; 9–16 V pozostaje obwiednią studium.
+- Konstrukcja cieplna i mechaniczna, końcowy podział płytek oraz sposób montażu elementów z polami spodnimi.
+- Nastawy trzech trybów jasności po pomiarach.
+
+Obliczenia DC i próby tolerancji nie zastępują symulacji dynamicznej, ERC/DRC ani pomiarów prototypu. Projekt nie jest zwolniony do zamawiania płytek.
