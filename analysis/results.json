@@ -1,0 +1,395 @@
+{
+  "revision": "A0",
+  "status": "preliminary_model_not_hardware_validation",
+  "assumptions_and_limitations": [
+    "The 9-16 V input window is an engineering assumption, not a confirmed vehicle measurement.",
+    "The 2.7-3.6 V LED interval is an assumed study envelope, not a guaranteed manufacturer limit at the proposed current and temperature.",
+    "The 2.92 V typical reference is from the LED data at 1 A and 85 C; this first model does not interpolate Vf with current or temperature.",
+    "Efficiency values are assumed scenarios, not simulated or measured converter efficiency.",
+    "The extra 0.2 W allowance is added outside the assumed power-stage efficiency.",
+    "Four-percent current error is an engineering budget and must be checked against the selected operating point; it is not a universal guaranteed value for every IADJ voltage.",
+    "Fifteen-percent switching-frequency variation is a study budget, not a validated full oscillator tolerance specification.",
+    "CCM boost equations do not predict startup, PWM pulse current, faults, switch-node spikes, core loss, EMI or control-loop stability.",
+    "The PWM RC model is lumped and unloaded. It excludes the final protection network, hysteresis, ECU loading and driver/FET dynamics.",
+    "A 35 W thermal load is a conservative design allocation, not a claim that all electrical power becomes heat in the LED board."
+  ],
+  "candidate_led_current_settings": [
+    {
+      "rcs_ohm": 0.11,
+      "current_min_a": 0.81745,
+      "current_typ_a": 0.90726,
+      "current_max_a": 1.00387,
+      "iadj_typ_v": 1.39718,
+      "typical_led_power_w": 21.19363,
+      "typical_input_power_at_assumed_90pct_w": 23.74848,
+      "assumed_corner_input_power_w": 33.05397,
+      "margin_to_35w_in_assumed_envelope_w": 1.94603,
+      "meets_35w_in_assumed_envelope": true
+    },
+    {
+      "rcs_ohm": 0.1,
+      "current_min_a": 0.8992,
+      "current_typ_a": 0.99799,
+      "current_max_a": 1.10426,
+      "iadj_typ_v": 1.39718,
+      "typical_led_power_w": 23.313,
+      "typical_input_power_at_assumed_90pct_w": 26.10333,
+      "assumed_corner_input_power_w": 36.33937,
+      "margin_to_35w_in_assumed_envelope_w": -1.33937,
+      "meets_35w_in_assumed_envelope": false
+    },
+    {
+      "rcs_ohm": 0.091,
+      "current_min_a": 0.98813,
+      "current_typ_a": 1.09669,
+      "current_max_a": 1.21347,
+      "iadj_typ_v": 1.39718,
+      "typical_led_power_w": 25.61868,
+      "typical_input_power_at_assumed_90pct_w": 28.6652,
+      "assumed_corner_input_power_w": 39.91359,
+      "margin_to_35w_in_assumed_envelope_w": -4.91359,
+      "meets_35w_in_assumed_envelope": false
+    }
+  ],
+  "prototype_component_values": {
+    "rcs_ohm": 0.11,
+    "iadj_top_ohm": 25500,
+    "iadj_bottom_ohm": 10000,
+    "rt_ohm": 20000,
+    "switching_frequency_target_hz": 390000,
+    "inductance_nominal_uh": 22,
+    "inductance_study_min_uh": 14.08,
+    "switching_frequency_study_min_hz": 331500,
+    "effective_output_capacitance_uf": 20
+  },
+  "calculated_case_count": 81,
+  "worst_input_power": {
+    "vin_v": 9,
+    "vf_assumed_v": 3.6,
+    "led_current_a": 1.00387,
+    "eta_assumed": 0.88,
+    "input_power_w": 33.05397,
+    "input_current_a": 3.67266,
+    "output_power_led_w": 28.91149,
+    "output_voltage_with_assumed_series_losses_v": 29.26178,
+    "duty_approx": 0.6976,
+    "inductor_ripple_a_pp": 1.34512,
+    "inductor_average_a": 3.65044,
+    "inductor_rms_a": 3.67104,
+    "inductor_peak_a": 4.323,
+    "switch_rms_a_approx": 3.06614,
+    "output_capacitor_rms_a_approx": 1.52472,
+    "output_capacitor_ripple_v_approx": 0.10563
+  },
+  "worst_input_current": {
+    "vin_v": 9,
+    "vf_assumed_v": 3.6,
+    "led_current_a": 1.00387,
+    "eta_assumed": 0.88,
+    "input_power_w": 33.05397,
+    "input_current_a": 3.67266,
+    "output_power_led_w": 28.91149,
+    "output_voltage_with_assumed_series_losses_v": 29.26178,
+    "duty_approx": 0.6976,
+    "inductor_ripple_a_pp": 1.34512,
+    "inductor_average_a": 3.65044,
+    "inductor_rms_a": 3.67104,
+    "inductor_peak_a": 4.323,
+    "switch_rms_a_approx": 3.06614,
+    "output_capacitor_rms_a_approx": 1.52472,
+    "output_capacitor_ripple_v_approx": 0.10563
+  },
+  "worst_inductor_peak": {
+    "vin_v": 9,
+    "vf_assumed_v": 3.6,
+    "led_current_a": 1.00387,
+    "eta_assumed": 0.88,
+    "input_power_w": 33.05397,
+    "input_current_a": 3.67266,
+    "output_power_led_w": 28.91149,
+    "output_voltage_with_assumed_series_losses_v": 29.26178,
+    "duty_approx": 0.6976,
+    "inductor_ripple_a_pp": 1.34512,
+    "inductor_average_a": 3.65044,
+    "inductor_rms_a": 3.67104,
+    "inductor_peak_a": 4.323,
+    "switch_rms_a_approx": 3.06614,
+    "output_capacitor_rms_a_approx": 1.52472,
+    "output_capacitor_ripple_v_approx": 0.10563
+  },
+  "worst_output_capacitor_rms": {
+    "vin_v": 9,
+    "vf_assumed_v": 3.6,
+    "led_current_a": 1.00387,
+    "eta_assumed": 0.88,
+    "input_power_w": 33.05397,
+    "input_current_a": 3.67266,
+    "output_power_led_w": 28.91149,
+    "output_voltage_with_assumed_series_losses_v": 29.26178,
+    "duty_approx": 0.6976,
+    "inductor_ripple_a_pp": 1.34512,
+    "inductor_average_a": 3.65044,
+    "inductor_rms_a": 3.67104,
+    "inductor_peak_a": 4.323,
+    "switch_rms_a_approx": 3.06614,
+    "output_capacitor_rms_a_approx": 1.52472,
+    "output_capacitor_ripple_v_approx": 0.10563
+  },
+  "switch_current_limit_a": {
+    "low_study_bound": 5.30969,
+    "high_study_bound": 6.34249,
+    "steady_state_margin_a": 0.98669,
+    "limitation": "Does not include blanking/filter delay, transient overshoot or saturation at temperature."
+  },
+  "thermal_allocation": {
+    "conservative_heat_w": 35,
+    "assumed_ambient_c": 40,
+    "base_target_c": 75,
+    "base_to_ambient_required_k_per_w": 1
+  },
+  "pwm_rc_study": [
+    {
+      "pullup_ohm": 2200,
+      "assumed_total_capacitance_pf": 200,
+      "frequency_hz": 100,
+      "command_high_us": 100,
+      "unloaded_rise_to_nominal_threshold_us": 0.3248,
+      "time_remaining_above_nominal_threshold_us": 99.6752,
+      "note": "Illustrative unloaded RC result, NOT LED pulse width or a guaranteed threshold tolerance analysis."
+    },
+    {
+      "pullup_ohm": 2200,
+      "assumed_total_capacitance_pf": 200,
+      "frequency_hz": 1000,
+      "command_high_us": 10,
+      "unloaded_rise_to_nominal_threshold_us": 0.3248,
+      "time_remaining_above_nominal_threshold_us": 9.6752,
+      "note": "Illustrative unloaded RC result, NOT LED pulse width or a guaranteed threshold tolerance analysis."
+    },
+    {
+      "pullup_ohm": 2200,
+      "assumed_total_capacitance_pf": 200,
+      "frequency_hz": 5000,
+      "command_high_us": 2,
+      "unloaded_rise_to_nominal_threshold_us": 0.3248,
+      "time_remaining_above_nominal_threshold_us": 1.6752,
+      "note": "Illustrative unloaded RC result, NOT LED pulse width or a guaranteed threshold tolerance analysis."
+    },
+    {
+      "pullup_ohm": 2200,
+      "assumed_total_capacitance_pf": 500.00000000000006,
+      "frequency_hz": 100,
+      "command_high_us": 100,
+      "unloaded_rise_to_nominal_threshold_us": 0.81199,
+      "time_remaining_above_nominal_threshold_us": 99.18801,
+      "note": "Illustrative unloaded RC result, NOT LED pulse width or a guaranteed threshold tolerance analysis."
+    },
+    {
+      "pullup_ohm": 2200,
+      "assumed_total_capacitance_pf": 500.00000000000006,
+      "frequency_hz": 1000,
+      "command_high_us": 10,
+      "unloaded_rise_to_nominal_threshold_us": 0.81199,
+      "time_remaining_above_nominal_threshold_us": 9.18801,
+      "note": "Illustrative unloaded RC result, NOT LED pulse width or a guaranteed threshold tolerance analysis."
+    },
+    {
+      "pullup_ohm": 2200,
+      "assumed_total_capacitance_pf": 500.00000000000006,
+      "frequency_hz": 5000,
+      "command_high_us": 2,
+      "unloaded_rise_to_nominal_threshold_us": 0.81199,
+      "time_remaining_above_nominal_threshold_us": 1.18801,
+      "note": "Illustrative unloaded RC result, NOT LED pulse width or a guaranteed threshold tolerance analysis."
+    },
+    {
+      "pullup_ohm": 2200,
+      "assumed_total_capacitance_pf": 1000.0000000000001,
+      "frequency_hz": 100,
+      "command_high_us": 100,
+      "unloaded_rise_to_nominal_threshold_us": 1.62398,
+      "time_remaining_above_nominal_threshold_us": 98.37602,
+      "note": "Illustrative unloaded RC result, NOT LED pulse width or a guaranteed threshold tolerance analysis."
+    },
+    {
+      "pullup_ohm": 2200,
+      "assumed_total_capacitance_pf": 1000.0000000000001,
+      "frequency_hz": 1000,
+      "command_high_us": 10,
+      "unloaded_rise_to_nominal_threshold_us": 1.62398,
+      "time_remaining_above_nominal_threshold_us": 8.37602,
+      "note": "Illustrative unloaded RC result, NOT LED pulse width or a guaranteed threshold tolerance analysis."
+    },
+    {
+      "pullup_ohm": 2200,
+      "assumed_total_capacitance_pf": 1000.0000000000001,
+      "frequency_hz": 5000,
+      "command_high_us": 2,
+      "unloaded_rise_to_nominal_threshold_us": 1.62398,
+      "time_remaining_above_nominal_threshold_us": 0.37602,
+      "note": "Illustrative unloaded RC result, NOT LED pulse width or a guaranteed threshold tolerance analysis."
+    },
+    {
+      "pullup_ohm": 4700,
+      "assumed_total_capacitance_pf": 200,
+      "frequency_hz": 100,
+      "command_high_us": 100,
+      "unloaded_rise_to_nominal_threshold_us": 0.69388,
+      "time_remaining_above_nominal_threshold_us": 99.30612,
+      "note": "Illustrative unloaded RC result, NOT LED pulse width or a guaranteed threshold tolerance analysis."
+    },
+    {
+      "pullup_ohm": 4700,
+      "assumed_total_capacitance_pf": 200,
+      "frequency_hz": 1000,
+      "command_high_us": 10,
+      "unloaded_rise_to_nominal_threshold_us": 0.69388,
+      "time_remaining_above_nominal_threshold_us": 9.30612,
+      "note": "Illustrative unloaded RC result, NOT LED pulse width or a guaranteed threshold tolerance analysis."
+    },
+    {
+      "pullup_ohm": 4700,
+      "assumed_total_capacitance_pf": 200,
+      "frequency_hz": 5000,
+      "command_high_us": 2,
+      "unloaded_rise_to_nominal_threshold_us": 0.69388,
+      "time_remaining_above_nominal_threshold_us": 1.30612,
+      "note": "Illustrative unloaded RC result, NOT LED pulse width or a guaranteed threshold tolerance analysis."
+    },
+    {
+      "pullup_ohm": 4700,
+      "assumed_total_capacitance_pf": 500.00000000000006,
+      "frequency_hz": 100,
+      "command_high_us": 100,
+      "unloaded_rise_to_nominal_threshold_us": 1.7347,
+      "time_remaining_above_nominal_threshold_us": 98.2653,
+      "note": "Illustrative unloaded RC result, NOT LED pulse width or a guaranteed threshold tolerance analysis."
+    },
+    {
+      "pullup_ohm": 4700,
+      "assumed_total_capacitance_pf": 500.00000000000006,
+      "frequency_hz": 1000,
+      "command_high_us": 10,
+      "unloaded_rise_to_nominal_threshold_us": 1.7347,
+      "time_remaining_above_nominal_threshold_us": 8.2653,
+      "note": "Illustrative unloaded RC result, NOT LED pulse width or a guaranteed threshold tolerance analysis."
+    },
+    {
+      "pullup_ohm": 4700,
+      "assumed_total_capacitance_pf": 500.00000000000006,
+      "frequency_hz": 5000,
+      "command_high_us": 2,
+      "unloaded_rise_to_nominal_threshold_us": 1.7347,
+      "time_remaining_above_nominal_threshold_us": 0.2653,
+      "note": "Illustrative unloaded RC result, NOT LED pulse width or a guaranteed threshold tolerance analysis."
+    },
+    {
+      "pullup_ohm": 4700,
+      "assumed_total_capacitance_pf": 1000.0000000000001,
+      "frequency_hz": 100,
+      "command_high_us": 100,
+      "unloaded_rise_to_nominal_threshold_us": 3.4694,
+      "time_remaining_above_nominal_threshold_us": 96.5306,
+      "note": "Illustrative unloaded RC result, NOT LED pulse width or a guaranteed threshold tolerance analysis."
+    },
+    {
+      "pullup_ohm": 4700,
+      "assumed_total_capacitance_pf": 1000.0000000000001,
+      "frequency_hz": 1000,
+      "command_high_us": 10,
+      "unloaded_rise_to_nominal_threshold_us": 3.4694,
+      "time_remaining_above_nominal_threshold_us": 6.5306,
+      "note": "Illustrative unloaded RC result, NOT LED pulse width or a guaranteed threshold tolerance analysis."
+    },
+    {
+      "pullup_ohm": 4700,
+      "assumed_total_capacitance_pf": 1000.0000000000001,
+      "frequency_hz": 5000,
+      "command_high_us": 2,
+      "unloaded_rise_to_nominal_threshold_us": 3.4694,
+      "time_remaining_above_nominal_threshold_us": 0,
+      "note": "Illustrative unloaded RC result, NOT LED pulse width or a guaranteed threshold tolerance analysis."
+    },
+    {
+      "pullup_ohm": 10000,
+      "assumed_total_capacitance_pf": 200,
+      "frequency_hz": 100,
+      "command_high_us": 100,
+      "unloaded_rise_to_nominal_threshold_us": 1.47634,
+      "time_remaining_above_nominal_threshold_us": 98.52366,
+      "note": "Illustrative unloaded RC result, NOT LED pulse width or a guaranteed threshold tolerance analysis."
+    },
+    {
+      "pullup_ohm": 10000,
+      "assumed_total_capacitance_pf": 200,
+      "frequency_hz": 1000,
+      "command_high_us": 10,
+      "unloaded_rise_to_nominal_threshold_us": 1.47634,
+      "time_remaining_above_nominal_threshold_us": 8.52366,
+      "note": "Illustrative unloaded RC result, NOT LED pulse width or a guaranteed threshold tolerance analysis."
+    },
+    {
+      "pullup_ohm": 10000,
+      "assumed_total_capacitance_pf": 200,
+      "frequency_hz": 5000,
+      "command_high_us": 2,
+      "unloaded_rise_to_nominal_threshold_us": 1.47634,
+      "time_remaining_above_nominal_threshold_us": 0.52366,
+      "note": "Illustrative unloaded RC result, NOT LED pulse width or a guaranteed threshold tolerance analysis."
+    },
+    {
+      "pullup_ohm": 10000,
+      "assumed_total_capacitance_pf": 500.00000000000006,
+      "frequency_hz": 100,
+      "command_high_us": 100,
+      "unloaded_rise_to_nominal_threshold_us": 3.69085,
+      "time_remaining_above_nominal_threshold_us": 96.30915,
+      "note": "Illustrative unloaded RC result, NOT LED pulse width or a guaranteed threshold tolerance analysis."
+    },
+    {
+      "pullup_ohm": 10000,
+      "assumed_total_capacitance_pf": 500.00000000000006,
+      "frequency_hz": 1000,
+      "command_high_us": 10,
+      "unloaded_rise_to_nominal_threshold_us": 3.69085,
+      "time_remaining_above_nominal_threshold_us": 6.30915,
+      "note": "Illustrative unloaded RC result, NOT LED pulse width or a guaranteed threshold tolerance analysis."
+    },
+    {
+      "pullup_ohm": 10000,
+      "assumed_total_capacitance_pf": 500.00000000000006,
+      "frequency_hz": 5000,
+      "command_high_us": 2,
+      "unloaded_rise_to_nominal_threshold_us": 3.69085,
+      "time_remaining_above_nominal_threshold_us": 0,
+      "note": "Illustrative unloaded RC result, NOT LED pulse width or a guaranteed threshold tolerance analysis."
+    },
+    {
+      "pullup_ohm": 10000,
+      "assumed_total_capacitance_pf": 1000.0000000000001,
+      "frequency_hz": 100,
+      "command_high_us": 100,
+      "unloaded_rise_to_nominal_threshold_us": 7.38171,
+      "time_remaining_above_nominal_threshold_us": 92.61829,
+      "note": "Illustrative unloaded RC result, NOT LED pulse width or a guaranteed threshold tolerance analysis."
+    },
+    {
+      "pullup_ohm": 10000,
+      "assumed_total_capacitance_pf": 1000.0000000000001,
+      "frequency_hz": 1000,
+      "command_high_us": 10,
+      "unloaded_rise_to_nominal_threshold_us": 7.38171,
+      "time_remaining_above_nominal_threshold_us": 2.61829,
+      "note": "Illustrative unloaded RC result, NOT LED pulse width or a guaranteed threshold tolerance analysis."
+    },
+    {
+      "pullup_ohm": 10000,
+      "assumed_total_capacitance_pf": 1000.0000000000001,
+      "frequency_hz": 5000,
+      "command_high_us": 2,
+      "unloaded_rise_to_nominal_threshold_us": 7.38171,
+      "time_remaining_above_nominal_threshold_us": 0,
+      "note": "Illustrative unloaded RC result, NOT LED pulse width or a guaranteed threshold tolerance analysis."
+    }
+  ]
+}
