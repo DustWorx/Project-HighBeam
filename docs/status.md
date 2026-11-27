@@ -2,6 +2,8 @@
 
 Aktualizacja: 2026-11-27. Właściciel podejmuje decyzje projektowe; projektant przygotowuje warianty, obliczenia i realizację. Publikowanie postępów w Git jest już autoryzowane.
 
+[Plan opracowania lampy](plan-opracowania.md) opisuje pełny proces, podział odpowiedzialności i warunki zakończenia etapów.
+
 ## Bieżący etap
 
 **A0 przyjęty jako podstawa dalszych prac. A1: roboczy projekt odbiornika PWM i lokalnych zabezpieczeń.** Schemat CAD i PCB jeszcze nie powstały.
