@@ -1,0 +1,676 @@
+{
+  "revision": "A1-control",
+  "status": "unapproved_control_proposal_requires_revision",
+  "date": "2026-11-27",
+  "ports": {
+    "VIN": "Protected lamp input; study normal 9-16 V",
+    "VCC7V5": "From TPS92692 VCC, not an external harness pin",
+    "VREF5": "From TPS92692 VREF; remains powered when PWM is low",
+    "GND": "Local signal ground, Kelvin joined to power return",
+    "PWM_WIRE": "Only external ECU open-drain control wire",
+    "DIM": "To TPS92692 DIM/PWM",
+    "IADJ": "To TPS92692 IADJ",
+    "TS": "LED board NTC and dedicated sensor return"
+  },
+  "parts": [
+    {
+      "ref": "R1",
+      "kind": "R",
+      "value": 1000,
+      "unit": "ohm",
+      "pins": {
+        "1": "PULLUP_ISO",
+        "2": "PWM_WIRE"
+      },
+      "role": "PWM pull-up",
+      "tolerance": 0.001
+    },
+    {
+      "ref": "R2",
+      "kind": "R",
+      "value": 4700,
+      "unit": "ohm",
+      "pins": {
+        "1": "PWM_WIRE",
+        "2": "PWM_FILTER"
+      },
+      "role": "Input series protection",
+      "tolerance": 0.001
+    },
+    {
+      "ref": "C1",
+      "kind": "C",
+      "value": 4.7e-11,
+      "unit": "F",
+      "pins": {
+        "1": "PWM_FILTER",
+        "2": "GND"
+      },
+      "role": "RF filtering"
+    },
+    {
+      "ref": "D1",
+      "kind": "D",
+      "mpn": "BAS116,215",
+      "pins": {
+        "A": "VREF5",
+        "K": "PULLUP_ISO"
+      },
+      "role": "Block reverse feed into lamp reference"
+    },
+    {
+      "ref": "D2",
+      "kind": "D",
+      "mpn": "BAT54,215",
+      "pins": {
+        "A": "GND",
+        "K": "PWM_FILTER"
+      },
+      "role": "Negative input clamp"
+    },
+    {
+      "ref": "DZ1",
+      "kind": "Z",
+      "mpn": "BZT52H-C5V1",
+      "pins": {
+        "A": "GND",
+        "K": "PWM_FILTER"
+      },
+      "role": "Positive input clamp"
+    },
+    {
+      "ref": "U2",
+      "kind": "IC",
+      "mpn": "SN74LVC1G97QDBVRQ1",
+      "pins": {
+        "1": "GND",
+        "2": "GND",
+        "3": "PWM_FILTER",
+        "4": "DIM_OUT",
+        "5": "VREF5",
+        "6": "FAULT_OK"
+      },
+      "role": "Schmitt AND: Y=PWM AND FAULT_OK; B=0"
+    },
+    {
+      "ref": "R3",
+      "kind": "R",
+      "value": 100,
+      "unit": "ohm",
+      "pins": {
+        "1": "DIM_OUT",
+        "2": "DIM"
+      },
+      "role": "Driver DIM series resistor",
+      "tolerance": 0.001
+    },
+    {
+      "ref": "C2",
+      "kind": "C",
+      "value": 1e-7,
+      "unit": "F",
+      "pins": {
+        "1": "VREF5",
+        "2": "GND"
+      },
+      "role": "Logic local decoupling"
+    },
+    {
+      "ref": "R4",
+      "kind": "R",
+      "value": 10000,
+      "unit": "ohm",
+      "pins": {
+        "1": "VREF5",
+        "2": "FAULT_OK"
+      },
+      "role": "Fault bus pull-up",
+      "tolerance": 0.001
+    },
+    {
+      "ref": "C3",
+      "kind": "C",
+      "value": 1e-10,
+      "unit": "F",
+      "pins": {
+        "1": "FAULT_OK",
+        "2": "GND"
+      },
+      "role": "Fault bus RF capacitor"
+    },
+    {
+      "ref": "R10",
+      "kind": "R",
+      "value": 100000,
+      "unit": "ohm",
+      "pins": {
+        "1": "VREF5",
+        "2": "TS"
+      },
+      "role": "NTC bias",
+      "tolerance": 0.001
+    },
+    {
+      "ref": "NTC1",
+      "kind": "NTC",
+      "mpn": "NCU18WF104F60RB",
+      "value": 100000,
+      "pins": {
+        "1": "TS",
+        "2": "GND"
+      },
+      "role": "On LED board; separate sensor return",
+      "r25_tolerance": 0.01,
+      "beta25_50": 4250,
+      "beta25_85_typical": 4311,
+      "beta25_100_typical": 4334
+    },
+    {
+      "ref": "R11",
+      "kind": "R",
+      "value": 165000,
+      "unit": "ohm",
+      "pins": {
+        "1": "TS",
+        "2": "OP_PLUS"
+      },
+      "role": "Foldback positive input",
+      "tolerance": 0.001
+    },
+    {
+      "ref": "R12",
+      "kind": "R",
+      "value": 1000000,
+      "unit": "ohm",
+      "pins": {
+        "1": "OP_PLUS",
+        "2": "GND"
+      },
+      "role": "Foldback positive divider",
+      "tolerance": 0.001
+    },
+    {
+      "ref": "R13",
+      "kind": "R",
+      "value": 140000,
+      "unit": "ohm",
+      "pins": {
+        "1": "VREF5",
+        "2": "SOFT_REF"
+      },
+      "role": "Foldback offset divider",
+      "tolerance": 0.001
+    },
+    {
+      "ref": "R14",
+      "kind": "R",
+      "value": 10000,
+      "unit": "ohm",
+      "pins": {
+        "1": "SOFT_REF",
+        "2": "GND"
+      },
+      "role": "Foldback offset divider",
+      "tolerance": 0.001
+    },
+    {
+      "ref": "R15",
+      "kind": "R",
+      "value": 90900,
+      "unit": "ohm",
+      "pins": {
+        "1": "SOFT_REF",
+        "2": "OP_MINUS"
+      },
+      "role": "Foldback reference input",
+      "tolerance": 0.001
+    },
+    {
+      "ref": "R16",
+      "kind": "R",
+      "value": 604000,
+      "unit": "ohm",
+      "pins": {
+        "1": "SOFT_OUT",
+        "2": "OP_MINUS"
+      },
+      "role": "Foldback amplifier feedback",
+      "tolerance": 0.001
+    },
+    {
+      "ref": "U3",
+      "kind": "IC",
+      "mpn": "TLV9001QDBVRQ1",
+      "pins": {
+        "1": "SOFT_OUT",
+        "2": "GND",
+        "3": "OP_PLUS",
+        "4": "OP_MINUS",
+        "5": "VREF5"
+      },
+      "role": "Analog LED temperature foldback"
+    },
+    {
+      "ref": "R17",
+      "kind": "R",
+      "value": 330,
+      "unit": "ohm",
+      "pins": {
+        "1": "SOFT_OUT",
+        "2": "SOFT_ISO"
+      },
+      "role": "Op amp capacitive load isolation",
+      "tolerance": 0.001
+    },
+    {
+      "ref": "D3",
+      "kind": "D",
+      "mpn": "BAT54,215",
+      "pins": {
+        "A": "IADJ",
+        "K": "SOFT_ISO"
+      },
+      "role": "Foldback can only lower IADJ"
+    },
+    {
+      "ref": "R18",
+      "kind": "R",
+      "value": 25500,
+      "unit": "ohm",
+      "pins": {
+        "1": "VREF5",
+        "2": "IADJ"
+      },
+      "role": "LED current reference top",
+      "tolerance": 0.001
+    },
+    {
+      "ref": "R19",
+      "kind": "R",
+      "value": 10000,
+      "unit": "ohm",
+      "pins": {
+        "1": "IADJ",
+        "2": "GND"
+      },
+      "role": "LED current reference bottom",
+      "tolerance": 0.001
+    },
+    {
+      "ref": "C4",
+      "kind": "C",
+      "value": 1e-8,
+      "unit": "F",
+      "pins": {
+        "1": "IADJ",
+        "2": "GND"
+      },
+      "role": "Analog current reference filtering"
+    },
+    {
+      "ref": "C5",
+      "kind": "C",
+      "value": 1e-7,
+      "unit": "F",
+      "pins": {
+        "1": "VREF5",
+        "2": "GND"
+      },
+      "role": "Op amp local decoupling"
+    },
+    {
+      "ref": "U4",
+      "kind": "IC",
+      "mpn": "TLV1704QPWRQ1",
+      "pins": {
+        "1": "FAULT_OK",
+        "2": "FAULT_OK",
+        "3": "VCC7V5",
+        "4": "OT_REF",
+        "5": "OT_PLUS",
+        "6": "TS",
+        "7": "OPEN_REF",
+        "8": "OV_SENSE",
+        "9": "OV_REF",
+        "10": "UV_REF",
+        "11": "UV_SENSE",
+        "12": "GND",
+        "13": "FAULT_OK",
+        "14": "FAULT_OK"
+      },
+      "role": "Overtemperature; open NTC; input OV; input UV"
+    },
+    {
+      "ref": "R20",
+      "kind": "R",
+      "value": 100000,
+      "unit": "ohm",
+      "pins": {
+        "1": "TS",
+        "2": "OT_PLUS"
+      },
+      "role": "OT positive input",
+      "tolerance": 0.001
+    },
+    {
+      "ref": "R21",
+      "kind": "R",
+      "value": 6800000,
+      "unit": "ohm",
+      "pins": {
+        "1": "FAULT_OK",
+        "2": "OT_PLUS"
+      },
+      "role": "OT hysteresis",
+      "tolerance": 0.001
+    },
+    {
+      "ref": "R22",
+      "kind": "R",
+      "value": 180000,
+      "unit": "ohm",
+      "pins": {
+        "1": "VREF5",
+        "2": "OT_REF"
+      },
+      "role": "OT reference top",
+      "tolerance": 0.001
+    },
+    {
+      "ref": "R23",
+      "kind": "R",
+      "value": 10000,
+      "unit": "ohm",
+      "pins": {
+        "1": "OT_REF",
+        "2": "GND"
+      },
+      "role": "OT reference bottom",
+      "tolerance": 0.001
+    },
+    {
+      "ref": "C6",
+      "kind": "C",
+      "value": 1e-9,
+      "unit": "F",
+      "pins": {
+        "1": "OT_REF",
+        "2": "GND"
+      },
+      "role": "OT reference RF filter"
+    },
+    {
+      "ref": "R24",
+      "kind": "R",
+      "value": 10000,
+      "unit": "ohm",
+      "pins": {
+        "1": "VREF5",
+        "2": "OPEN_REF"
+      },
+      "role": "Open sensor reference top",
+      "tolerance": 0.001
+    },
+    {
+      "ref": "R25",
+      "kind": "R",
+      "value": 90900,
+      "unit": "ohm",
+      "pins": {
+        "1": "OPEN_REF",
+        "2": "GND"
+      },
+      "role": "Open sensor reference bottom",
+      "tolerance": 0.001
+    },
+    {
+      "ref": "C7",
+      "kind": "C",
+      "value": 1e-9,
+      "unit": "F",
+      "pins": {
+        "1": "OPEN_REF",
+        "2": "GND"
+      },
+      "role": "Open reference RF filter"
+    },
+    {
+      "ref": "C8",
+      "kind": "C",
+      "value": 1e-8,
+      "unit": "F",
+      "pins": {
+        "1": "TS",
+        "2": "GND"
+      },
+      "role": "Sensor RF filter"
+    },
+    {
+      "ref": "R26",
+      "kind": "R",
+      "value": 61900,
+      "unit": "ohm",
+      "pins": {
+        "1": "VIN",
+        "2": "OV_SENSE"
+      },
+      "role": "Input OV divider top",
+      "tolerance": 0.001
+    },
+    {
+      "ref": "R27",
+      "kind": "R",
+      "value": 10000,
+      "unit": "ohm",
+      "pins": {
+        "1": "OV_SENSE",
+        "2": "GND"
+      },
+      "role": "Input OV divider bottom",
+      "tolerance": 0.001
+    },
+    {
+      "ref": "C9",
+      "kind": "C",
+      "value": 1e-9,
+      "unit": "F",
+      "pins": {
+        "1": "OV_SENSE",
+        "2": "GND"
+      },
+      "role": "Input OV filter"
+    },
+    {
+      "ref": "R28",
+      "kind": "R",
+      "value": 10000,
+      "unit": "ohm",
+      "pins": {
+        "1": "VREF5",
+        "2": "OV_REF"
+      },
+      "role": "OV reference top",
+      "tolerance": 0.001
+    },
+    {
+      "ref": "R29",
+      "kind": "R",
+      "value": 10000,
+      "unit": "ohm",
+      "pins": {
+        "1": "OV_REF",
+        "2": "GND"
+      },
+      "role": "OV reference bottom",
+      "tolerance": 0.001
+    },
+    {
+      "ref": "R30",
+      "kind": "R",
+      "value": 100000,
+      "unit": "ohm",
+      "pins": {
+        "1": "FAULT_OK",
+        "2": "OV_REF"
+      },
+      "role": "OV hysteresis",
+      "tolerance": 0.001
+    },
+    {
+      "ref": "C10",
+      "kind": "C",
+      "value": 1e-10,
+      "unit": "F",
+      "pins": {
+        "1": "OV_REF",
+        "2": "GND"
+      },
+      "role": "OV reference RF filter"
+    },
+    {
+      "ref": "R31",
+      "kind": "R",
+      "value": 56200,
+      "unit": "ohm",
+      "pins": {
+        "1": "VIN",
+        "2": "UV_SENSE"
+      },
+      "role": "Input UV divider top",
+      "tolerance": 0.001
+    },
+    {
+      "ref": "R32",
+      "kind": "R",
+      "value": 10000,
+      "unit": "ohm",
+      "pins": {
+        "1": "UV_SENSE",
+        "2": "GND"
+      },
+      "role": "Input UV divider bottom",
+      "tolerance": 0.001
+    },
+    {
+      "ref": "R33",
+      "kind": "R",
+      "value": 402000,
+      "unit": "ohm",
+      "pins": {
+        "1": "FAULT_OK",
+        "2": "UV_SENSE"
+      },
+      "role": "UV hysteresis",
+      "tolerance": 0.001
+    },
+    {
+      "ref": "C11",
+      "kind": "C",
+      "value": 1e-9,
+      "unit": "F",
+      "pins": {
+        "1": "UV_SENSE",
+        "2": "GND"
+      },
+      "role": "Input UV filter"
+    },
+    {
+      "ref": "R34",
+      "kind": "R",
+      "value": 30100,
+      "unit": "ohm",
+      "pins": {
+        "1": "VREF5",
+        "2": "UV_REF"
+      },
+      "role": "UV reference top",
+      "tolerance": 0.001
+    },
+    {
+      "ref": "R35",
+      "kind": "R",
+      "value": 10000,
+      "unit": "ohm",
+      "pins": {
+        "1": "UV_REF",
+        "2": "GND"
+      },
+      "role": "UV reference bottom",
+      "tolerance": 0.001
+    },
+    {
+      "ref": "C12",
+      "kind": "C",
+      "value": 1e-10,
+      "unit": "F",
+      "pins": {
+        "1": "UV_REF",
+        "2": "GND"
+      },
+      "role": "UV reference RF filter"
+    },
+    {
+      "ref": "C13",
+      "kind": "C",
+      "value": 1e-7,
+      "unit": "F",
+      "pins": {
+        "1": "VCC7V5",
+        "2": "GND"
+      },
+      "role": "Comparator supply decoupling"
+    }
+  ],
+  "model": {
+    "r25": 100000,
+    "beta": 4311,
+    "beta_study_tolerance": 0.05,
+    "ref_min": 4.77,
+    "ref_typ": 4.96,
+    "ref_max": 5.15,
+    "comparator_offset_bound_v": 0.0055,
+    "comparator_bias_bound_a": 2e-8,
+    "fault_low_study_v": [
+      0.1,
+      0.3,
+      0.9
+    ],
+    "logic_falling_threshold_min_v": 1,
+    "logic_rising_threshold_max_v": 3.6,
+    "diode_forward_study_v": [
+      0.1,
+      0.2,
+      0.35
+    ],
+    "op_amp_low_study_v": [
+      0.01,
+      0.05
+    ],
+    "op_amp_offset_bound_v": 0.002,
+    "external_wire_capacitance_max_study_f": 1e-9,
+    "ntc_valid_temperature_study_c": [
+      -20,
+      105
+    ],
+    "ntc_self_heat_allowance_w": 0.0001
+  },
+  "sources": [
+    "https://www.ti.com/lit/ds/symlink/sn74lvc1g97-q1.pdf",
+    "https://www.ti.com/lit/ds/symlink/tlv1704-q1.pdf",
+    "https://www.ti.com/lit/ds/symlink/tlv9001-q1.pdf",
+    "https://www.murata.com/-/media/webrenewal/products/thermistor/ntc/ncu/ncu18.ashx?cvid=20240402040000000000&la=en",
+    "https://assets.nexperia.com/documents/data-sheet/BAS116.pdf",
+    "https://assets.nexperia.com/documents/data-sheet/BZT52H_SER.pdf"
+  ],
+  "limitations": [
+    "Beta with a broad study tolerance is an approximation; use manufacturer R/T data before production release.",
+    "Comparator faults use local FAULT_OK, not the external PWM line.",
+    "Fault bus hysteresis is shared between protection channels and is solved as a coupled network.",
+    "Receiver timing and surge survivability still require transient validation.",
+    "The circuit is a subcircuit of the full lamp, not a standalone power board.",
+    "The provisional board-temperature trip is not reconciled with the A0 LED-junction temperature target.",
+    "The nominal open-sensor detector falsely reports a fault at -40 C; the operating-temperature requirement remains open.",
+    "BZT52H-C5V1 capacitance can reach 300 pF at its specified test point; the input filter is not just C1=47 pF.",
+    "PWM pull-up resistor power rating and diode forward drop at cold temperature remain unverified."
+  ]
+}
