@@ -1,0 +1,31 @@
+Reference,Quantity,Function,Candidate_or_value,Package,Status,Comment,Source
+U1,1,Constant-current boost controller,TPS92692QPWPRQ1,HTSSOP-20 PowerPAD,CANDIDATE,Check ordering code against current manufacturer package addendum before purchase,https://www.ti.com/product/TPS92692-Q1
+LED1-LED8,8,White LED string,Cree XLamp XP-G4 Standard 5000K minimum 70 CRI,3535,CANDIDATE,Exact order code and stock not frozen; XPGEWT-01-0000-00000BQE3 is a datasheet example but was not normally stocked at checked distributor,https://downloads.cree-led.com/files/ds/x/XLamp-XPG4.pdf
+Q1,1,Main boost MOSFET,CSD18543Q3A,VSON 3.3x3.3,CANDIDATE,60V; check hot losses and actual gate drive,https://www.ti.com/lit/ds/symlink/csd18543q3a.pdf
+Q2,1,Series PWM dimming MOSFET,DMPH6250SQ-7,SOT-23,CANDIDATE,60V P-channel; thermal and pulse timing verification required,https://www.diodes.com/datasheet/download/DMPH6250SQ.pdf
+D1,1,Boost rectifier,STPS5L60S,SMC,CANDIDATE,60V 5A; check hot reverse leakage and copper thermal area,https://www.st.com/resource/en/datasheet/stps5l60.pdf
+L1,1,Boost inductor,22uH shielded with hot saturation margin,TBD,OPEN,Maximum calculated current limit plus overshoot governs selection; XAL7070-223 alone not accepted from 25C rating,https://www.coilcraft.com/en-us/products/power/shielded-inductors/molded-inductor/xal/xal7070/xal7070-223/
+RCS,1,LED current sense,0.110ohm 1pct 0.5W minimum Kelvin routed,1206 or larger,CALCULATED_START,Prototype nominal current about 0.91A; 0.100ohm only after power and temperature measurements,
+RIS,1,Switch current sense,0.043ohm 1pct 1W minimum,2512,CALCULATED_START,Recalculate with final inductance and hot saturation curve,
+RADJ_TOP,1,IADJ static set point,25.5kohm 1pct,0603,CALCULATED_START,Thermal foldback circuit must not increase this set point,
+RADJ_BOTTOM,1,IADJ static set point,10kohm 1pct,0603,CALCULATED_START,Static set point only; not yet a completed thermal protection network,
+RT,1,Switch frequency,20kohm 1pct,0603,CALCULATED_START,Approximately 390kHz,
+RRAMP,1,External PWM mode,249kohm 1pct,0603,DATASHEET_START,RAMP to ground,
+CVCC,1,Controller bias decoupling,2.2uF 16V X7R,0805,DATASHEET_START,Place at VCC/GND,
+CVREF,1,Reference decoupling,2.2uF 10V X7R,0805,DATASHEET_START,Place at VREF/GND,
+RVIN,1,Controller input filter,10ohm,0603,DATASHEET_START,Not a power-path resistor,
+CVIN,1,Controller input filter,100nF 50V X7R,0603,DATASHEET_START,Place at VIN/GND,
+R_IS_FILTER,1,Switch-current input filter,100ohm,0603,DATASHEET_START,IS input filter only,
+C_IS_FILTER,1,Switch-current input filter,1nF C0G,0603,DATASHEET_START,Include delay in overcurrent review,
+COUT,TBD,Output energy storage,At least 20uF effective at operating voltage; 50V X7R,TBD,OPEN,Nominal capacitance alone insufficient; check DC bias and ripple rating,
+CIN,TBD,Input energy storage,Ceramic plus low-ESR bulk capacitor,TBD,OPEN,Size for measured cable/source impedance and PWM current steps,
+RPULLUP,1,Local PWM pull-up,2.2kohm or 4.7kohm candidate,0603,OPEN,Select with final receiver protection and capacitance budget,
+U_PWM,TBD,PWM receiver conditioning,Protected input with hysteresis,TBD,OPEN,No MCU in baseline; protection and bias must remain valid when lamp is commanded off,
+NTC1,1,LED board temperature sensor,NTC value and characteristic TBD,TBD,OPEN,Located near hottest LED region; account for open and short sensor faults,
+RSLP,1,Slope compensation,TBD,0603,OPEN,Must be calculated with final L and RIS,
+CCOMP,TBD,Control loop compensation,TBD,TBD,OPEN,Requires loop calculation and transient verification,
+CSS,1,Soft start,TBD,0603,OPEN,Must account for output capacitor charging,
+ROV_TOP-ROV_BOTTOM,2,Output overvoltage threshold,TBD,0603,OPEN,Select above cold LED voltage and below component voltage budget,
+INPUT_PROTECTION,TBD,Lamp input reverse/transient protection,TBD,TBD,OPEN,Includes boost behavior when input exceeds LED voltage; no ECU protection design,
+J1,1,External interface,12V GND PWM connector,TBD,OPEN,Current and environmental rating to be selected,
+J2,1,LED board connection,LED+ LED- plus temperature sensing,TBD,OPEN,Minimize loop and provide strain relief,
