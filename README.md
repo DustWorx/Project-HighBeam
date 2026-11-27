@@ -8,6 +8,7 @@ Projekt wkładu LED do lampy motocykla Beta 300 RR (2015). Zasilanie i sterowani
 
 | Materiał | Zawartość |
 | --- | --- |
+| [Plan opracowania lampy](docs/plan-opracowania.md) | Etapy od wymagań do sprawdzonego prototypu, podział pracy i kryteria zakończenia |
 | [Status i kolejne etapy](docs/status.md) | Faktyczny postęp, decyzje właściciela i najbliższy rezultat prac |
 | [Wymagania](docs/wymagania.md) | Ustalenia właściciela i granice projektu |
 | [Przegląd sterowania A1](docs/sterowanie-a1.md) | Propozycja PWM i zabezpieczeń, wyniki oraz braki do usunięcia przed CAD |
