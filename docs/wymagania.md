@@ -15,7 +15,7 @@ Stan: 2026-11-28. Poniższe wymagania pochodzą z rozmowy z właścicielem. Prop
 | REQ-009 | Domyślna częstotliwość PWM 1 kHz; projektowany zakres wejścia 100 Hz–5 kHz. Minimalny obsługiwany impuls i dokładność przy skrajnych wypełnieniach wymagają osobnego określenia. |
 | REQ-010 | Właściciel zamawia wykonanie PCB i sam wykonuje montaż. Dostępna technika lutowania nie została jeszcze określona. |
 | REQ-011 | Wymiary są odłożone na etap rozmieszczenia; nie blokują wstępnego projektu elektrycznego. |
-| REQ-012 | Docelowo dostarczyć schemat, PCB, biblioteki, BOM i pliki produkcyjne nadające się do kontynuacji w Autodesk Fusion Electronics. |
+| REQ-012 | Projektant dostarcza kompletny schemat elektryczny w PDF z oznaczeniami, wartościami, numerami pinów, sieciami i numerami zamówieniowymi. Właściciel odtwarza schemat w Autodesk Fusion Electronics. Odtworzony schemat stanowi podstawę dalszej pracy nad PCB, BOM i plikami wykonawczymi. |
 | REQ-013 | Na zakończenie dostarczyć parametry interfejsu lampy potrzebne do dostosowania ECU. Ochrona ECU, dzielnik ADC, firmware i diagnostyka ECU pozostają po stronie właściciela. |
 | REQ-014 | Po przerwaniu przewodu PWM zasilona lampa ma świecić pełną jasnością. Lokalne ograniczenia i zabezpieczenia zachowują pierwszeństwo. Decyzja właściciela: 2026-11-27. |
 | REQ-015 | Przy przegrzewaniu modułu LED stopniowo ograniczać prąd, a przy dalszym wzroście temperatury wyłączyć LED. Automatycznie wznowić pracę po ostygnięciu. Progi i charakterystyka pozostają do wyliczenia i uzgodnienia. Decyzja właściciela: 2026-11-27. |
