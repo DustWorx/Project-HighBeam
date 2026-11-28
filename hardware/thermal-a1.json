@@ -1,0 +1,36 @@
+{
+  "status": "candidate_for_schematic_review",
+  "parts_changed_in_control_a1": {
+    "R10": { "ohm": 220000, "pins": ["VREF5", "TS"] },
+    "R11": { "ohm": 165000, "pins": ["TS_BUF", "OP_PLUS"] },
+    "R13": { "ohm": 412000, "pins": ["VREF5", "SOFT_REF"] },
+    "R20": { "ohm": 100000, "pins": ["TS_BUF", "OT_PLUS"] },
+    "R22": { "ohm": 174000, "pins": ["VREF5", "OT_REF"] },
+    "R24": { "ohm": 1500, "pins": ["VREF5", "OPEN_REF"] },
+    "R25": { "ohm": 100000, "pins": ["OPEN_REF", "GND"] },
+    "U3": {
+      "mpn": "TLV9002QDRQ1",
+      "pins": { "1": "TS_BUF", "2": "TS_BUF", "3": "TS", "4": "GND", "5": "OP_PLUS", "6": "OP_MINUS", "7": "SOFT_OUT", "8": "VREF5" }
+    },
+    "NTC1": { "mpn": "NCU18WF104F6SRB", "ohm": 100000, "pins": ["TS", "TS_RET"] }
+  },
+  "sensor_return": "Route TS_RET separately from LED_K; bond TS_RET to local analog GND on the controller board.",
+  "study": {
+    "resistor_tolerance": 0.001,
+    "ntc_r25_tolerance": 0.01,
+    "ntc_beta_kelvin": 4311,
+    "ntc_beta_study_tolerance": 0.05,
+    "ntc_cold_check_c": -40,
+    "sense_leakage_a": 1e-7,
+    "comparator_offset_v": 0.0055,
+    "comparator_input_bias_a": 2e-8,
+    "op_amp_input_error_v": 0.002,
+    "op_amp_min_output_v": [0.01, 0.05],
+    "fault_bus_low_v": [0, 0.9],
+    "fault_bus_high_drop_v": [0.025, 0.28],
+    "clamp_diode_study_v": [0.1, 0.35],
+    "junction_target_c": 105,
+    "junction_to_sensor_allowance_k": 15,
+    "ambient_reference_c": 40
+  }
+}
