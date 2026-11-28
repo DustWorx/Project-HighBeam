@@ -54,6 +54,6 @@ Przed próbami ustalimy wartości graniczne na podstawie wymagań, warunków pra
 
 Etap 1 jest w dużej części uzgodniony. Potwierdzone są trzy poziomy jasności tej samej sekcji LED, zasilanie 12 V plus osobny PWM open-drain, pełna jasność przy przerwaniu PWM oraz stopniowe ograniczanie termiczne z wyłączeniem i powrotem po ostygnięciu. Projekt jest przeznaczony do terenu, bez dodatkowej optyki. Okno zasilania 9–16 V to założenie do analizy, a najkrótszy impuls PWM wymaga sprawdzenia. Weryfikacja obu parametrów ma osobne miejsce w procesie.
 
-Etap 2 pozostaje otwarty w zakresie końcowego wariantu emitera. A0 jest bazą do dalszych prac, a część etapu 3 już wykonano dla roboczego układu ośmiu LED. Mamy obliczenia mocy i prądu, model sterowania oraz analizę krótkich impulsów PWM i kandydata dławika. Schemat CAD, PCB i pomiary są przed nami. [Bieżący status](status.md)
+W etapie 2 zatwierdzono 8 × Cree XP-G4 HME3 5000 K w szeregu na okręgu. A0 jest bazą do dalszych prac. W etapie 3 mamy obliczenia dla wybranych LED, kandydatów dławika i kondensatora wyjściowego oraz model sterowania i analizę krótkich impulsów PWM. Schemat CAD, PCB i pomiary są przed nami. [Bieżący status](status.md)
 
-Przy wznowieniu prac pierwsze pytanie będzie dotyczyć wyboru emitera. Mamy propozycję ośmiu Cree XP-G4 5000 K z DigiKey oraz wariant czterech Hongli z TME. Wybór określi prąd szeregu i dalszy dobór części stopnia mocy. Niezależnie od niego można poprawić wejście PWM. Parametry obudowy będą potrzebne przed rozmieszczeniem PCB.
+Dalej domykamy stopień mocy wraz z ochroną i kompensacją oraz dopracowujemy wejście PWM. Parametry obudowy będą potrzebne przed rozmieszczeniem PCB.
