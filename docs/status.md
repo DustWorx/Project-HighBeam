@@ -6,16 +6,16 @@ Aktualizacja: 2026-11-28. Właściciel podejmuje decyzje projektowe; projektant 
 
 ## Bieżący etap
 
-**A0 przyjęty jako podstawa dalszych prac. A1: roboczy projekt odbiornika PWM i lokalnych zabezpieczeń.** Schemat CAD i PCB jeszcze nie powstały.
+**A1: w opracowaniu.** Powstał kandydat układu termicznego i robocze arkusze PDF dla modułu LED i termiki. Pozostałe bloki wymagają integracji przed wydaniem kompletu do odtworzenia w Fusion.
 
 | Etap | Stan | Dowód / warunek zakończenia |
 | --- | --- | --- |
 | Wymagania funkcjonalne i interfejs | Zapisane; pozostały parametry szczegółowe | [Wymagania](wymagania.md) |
 | A0: architektura i punkt pracy | Przyjęta podstawa prac | [Opis A0](elektronika-a0.md), powtarzalne obliczenia prądu i mocy |
-| A1: PWM i ochrona lokalna | W opracowaniu | [Odbiornik z komparatorem](odbiornik-pwm-a1.md), [przegląd A1](sterowanie-a1.md) |
+| A1: PWM i ochrona lokalna | W opracowaniu | [Odbiornik z komparatorem](odbiornik-pwm-a1.md), [kandydat toru termicznego](termika-a1.md), [przegląd A1](sterowanie-a1.md) |
 | A1: stopień mocy | W opracowaniu | [Punkt pracy, COUT i OVP](stopien-mocy-a1.md), [kandydat dławika 22 µH](pwm-i-dlawik-a1.md#dławik-i-limit-prądu), [kompensacja i przerwa LED](kompensacja-i-przerwa-led-a1.md) |
 | Zamknięcie pełnego schematu elektrycznego | Do wykonania | Odbiornik, termika, ochrona zasilania, FLT/SS/OVP, kompensacja i części mocy muszą tworzyć spójny układ |
-| Schemat i biblioteki Fusion Electronics | Nie rozpoczęto | Zweryfikowane symbole, piny i obudowy; ERC; potwierdzony import |
+| Schemat referencyjny PDF i odtworzenie w Fusion Electronics | Pierwsze dwa arkusze PDF | Kompletny PDF ze zweryfikowanymi pinami i sieciami. Właściciel przerysowuje układ do Fusion i sprawdzamy zgodność oraz ERC. |
 | PCB i pakiet produkcyjny | Nie rozpoczęto | Uzgodnione chłodzenie, obrys, mocowania i połączenia; DRC oraz przegląd produkcyjny |
 | Prototyp i pomiary | Nie rozpoczęto | Uruchomienie z ograniczeniem prądu, PWM, termika, awarie i pomiary zakłóceń |
 
@@ -29,17 +29,18 @@ Aktualizacja: 2026-11-28. Właściciel podejmuje decyzje projektowe; projektant 
 | 2026-11-28 | Emitery LED na okręgu w widoku od przodu | Rozmieszczenie jest wymaganiem [REQ-016](wymagania.md). Średnicę i odstępy dobierzemy do wybranych emiterów, chłodzenia i dostępnego miejsca. |
 | 2026-11-28 | 8 × Cree XP-G4 `XPGEWT-01-0000-00000HME3` | 5000 K, CRI min. 80. Jeden szereg w układzie na okręgu. [Punkt pracy A1](stopien-mocy-a1.md). |
 | 2026-11-28 | Przerwa szeregu LED: kontrolowany automatyczny powrót | [REQ-017](wymagania.md). [Projekt blokady rozruchu podczas rozładowania COUT](powrot-po-przerwie-led-a1.md). |
+| 2026-11-28 | Przekazanie schematu w PDF. Odtworzenie w Fusion przez właściciela | [REQ-012](wymagania.md). PDF zawiera oznaczenia, sieci, wartości i numery pinów. |
 
 ## Najbliższy rezultat prac
 
-Zamknąć projekt elektryczny A1 do przepisania do CAD. Obejmuje to:
+Zamknąć projekt elektryczny A1 i opracować kompletny PDF do odtworzenia w Fusion. Obejmuje to:
 
 1. Zweryfikowanie [kandydata odbiornika PWM](odbiornik-pwm-a1.md) pod kątem opóźnienia, odporności wejścia, rozruchu i współpracy z lokalnym `FAULT_OK`.
-2. Wyliczenie termiki na podstawie temperatury złącza LED oraz dobranie progów i reakcji na uszkodzenie czujnika.
+2. Uzgodnienie roboczej [charakterystyki termicznej](termika-a1.md) i ostateczna kontrola progów po ocenie różnicy złącze–NTC i pełnej tabeli R/T.
 3. Zamknięcie ochrony wejścia lampy i powiązania FLT/SS/OVP z szeregowym MOSFET-em.
 4. Weryfikacja kandydatów dławika, kondensatorów i kompensacji pętli; bilans strat.
 
-Następnie powstają biblioteki i schemat Fusion/EAGLE. Wymiary odłożone przez właściciela nie blokują obecnego etapu elektrycznego. Nie ma potrzeby ponownego uzgadniania konstrukcji ECU.
+Po wydaniu kompletnego PDF właściciel odtwarza schemat w Fusion Electronics. Przegląd po odtworzeniu obejmie biblioteki, zgodność połączeń z PDF oraz ERC. Wymiary odłożone przez właściciela nie blokują obecnego etapu elektrycznego.
 
 ## Decyzje i dane jeszcze otwarte
 
