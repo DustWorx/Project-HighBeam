@@ -23,7 +23,6 @@ Stan: 2026-11-28. Poniższe wymagania pochodzą z rozmowy z właścicielem. Prop
 
 ## Parametry jeszcze nieustalone
 
-- Barwa i CRI LED; w A0 rozważana jest barwa 5000 K, minimum 70 CRI, jako propozycja projektanta.
 - Rzeczywisty zakres napięcia i warunki przejściowe na zaciskach lampy. W A0 policzono roboczo pracę ustaloną przy 9–16 V, bez deklarowania odporności na przepięcia.
 - Końcowe wypełnienia PWM dla trzech trybów.
 - Radiator, temperatura otoczenia, mocowanie, podłoże LED, uszczelnienie i końcowy obrys.
