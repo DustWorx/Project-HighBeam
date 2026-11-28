@@ -28,6 +28,7 @@ Aktualizacja: 2026-11-28. Właściciel podejmuje decyzje projektowe; projektant 
 | 2026-11-27 | Przegrzewanie: stopniowe ściemnianie oraz awaryjne wyłączenie z automatycznym powrotem | Zachowujemy regulację IADJ i osobne wymuszenie wyłączenia; temperatury pozostają otwarte |
 | 2026-11-28 | Emitery LED na okręgu w widoku od przodu | Rozmieszczenie jest wymaganiem [REQ-016](wymagania.md). Średnicę i odstępy dobierzemy do wybranych emiterów, chłodzenia i dostępnego miejsca. |
 | 2026-11-28 | 8 × Cree XP-G4 `XPGEWT-01-0000-00000HME3` | 5000 K, CRI min. 80. Jeden szereg w układzie na okręgu. [Punkt pracy A1](stopien-mocy-a1.md). |
+| 2026-11-28 | Przerwa szeregu LED: kontrolowany automatyczny powrót | [REQ-017](wymagania.md). [Projekt blokady rozruchu podczas rozładowania COUT](powrot-po-przerwie-led-a1.md). |
 
 ## Najbliższy rezultat prac
 
@@ -42,7 +43,7 @@ Następnie powstają biblioteki i schemat Fusion/EAGLE. Wymiary odłożone przez
 
 ## Decyzje i dane jeszcze otwarte
 
-- Reakcja na przerwę szeregu LED. Do wyboru kontrolowany automatyczny powrót po rozładowaniu COUT lub blokada do cyklu zasilania.
+- Próg powrotu po przerwie szeregu LED, zachowanie przy krótkiej przerwie przed wykryciem OVP i szczyt prądu po ponownym dołączeniu.
 
 - Temperatury pracy, charakterystyka ograniczania oraz progi wyłączenia i powrotu.
 - Rzeczywiste warunki napięciowe na zaciskach lampy; 9–16 V pozostaje obwiednią studium.
