@@ -1,0 +1,40 @@
+{
+  "revision": "A1-retry",
+  "status": "draft_subcircuit",
+  "requirement": "REQ-017",
+  "ports": {
+    "BOOST_OUT": "At COUT, before the series LED MOSFET",
+    "VREF5": "TPS92692 VREF",
+    "VCC7V5": "TPS92692 VCC",
+    "GND": "Local signal ground and output capacitor return",
+    "RESTART_OK": "Connect to TPS92692 FLT, open drain",
+    "SS": "TPS92692 soft-start input"
+  },
+  "parts": {
+    "R60": { "ohm": 90900, "tolerance": 0.001, "from": "BOOST_OUT", "to": "RETRY_SENSE" },
+    "R61": { "ohm": 10000, "tolerance": 0.001, "from": "RETRY_SENSE", "to": "GND" },
+    "R62": { "ohm": 100000, "tolerance": 0.001, "from": "VREF5", "to": "RETRY_REF" },
+    "R63": { "ohm": 100000, "tolerance": 0.001, "from": "RESTART_OK", "to": "RETRY_REF" },
+    "R64": { "ohm": 118000, "tolerance": 0.001, "from": "RETRY_REF", "to": "GND" },
+    "R65": { "ohm": 4700, "tolerance": 0.01, "from": "VREF5", "to": "RESTART_OK" },
+    "R66": { "ohm": 22000, "tolerance": 0.01, "minimum_rated_w": 0.25, "from": "BOOST_OUT", "to": "GND" },
+    "R67": { "ohm": 100, "tolerance": 0.01, "from": "SS", "to": "SS_SINK" },
+    "R68": { "ohm": 100000, "tolerance": 0.01, "from": "RETRY_HOLD", "to": "GND" },
+    "C60": { "f": 1e-10, "from": "RETRY_SENSE", "to": "GND" },
+    "C61": { "f": 1e-7, "from": "VCC7V5", "to": "GND" },
+    "C62": { "f": 1e-7, "from": "VREF5", "to": "GND" },
+    "C63": { "f": 1e-7, "from": "SS", "to": "GND" },
+    "U5": {
+      "mpn": "TLV1701QDBVRQ1",
+      "pins": { "1": "RETRY_REF", "2": "GND", "3": "RETRY_SENSE", "4": "RESTART_OK", "5": "VCC7V5" }
+    },
+    "U6": {
+      "mpn": "SN74LVC1G14DBVRQ1",
+      "pins": { "1": "NC", "2": "RESTART_OK", "3": "GND", "4": "RETRY_HOLD", "5": "VREF5" }
+    },
+    "Q5": {
+      "mpn": "BSS138AK-Q",
+      "pins": { "1": "RETRY_HOLD", "2": "GND", "3": "SS_SINK" }
+    }
+  }
+}
