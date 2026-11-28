@@ -351,6 +351,207 @@
       }
     ]
   },
+  "receiver_variants": {
+    "status": "Proposed parameters. The actual BAS70-Q and clamp characteristic are not modeled.",
+    "falling_threshold_used_for_short_pulse_v": 2.3,
+    "assumed_wire_fault_volts": [
+      -18,
+      18
+    ],
+    "assumed_pwm_filter_clamp_volts": [
+      -0.3,
+      5.1
+    ],
+    "negative_fault_r1_w_without_diode_drop": 0.5359,
+    "cases": [
+      {
+        "series_ohm": 4700,
+        "effective_high_v": 3.8,
+        "wire_cap_pf": 1000,
+        "filter_cap_pf": 400,
+        "rise_to_threshold_us": 8.1441,
+        "fall_from_steady_high_to_threshold_us": 1.0521,
+        "pulses": [
+          {
+            "command_high_us": 2,
+            "input_volts_at_end": 1.649,
+            "crosses_rising_threshold": false,
+            "modeled_logic_high_us": 0
+          },
+          {
+            "command_high_us": 10,
+            "input_volts_at_end": 3.7037,
+            "crosses_rising_threshold": true,
+            "modeled_logic_high_us": 2.8555
+          },
+          {
+            "command_high_us": 20,
+            "input_volts_at_end": 3.7981,
+            "crosses_rising_threshold": true,
+            "modeled_logic_high_us": 12.907
+          }
+        ],
+        "assumed_positive_fault_r2_current_ma": 2.7447,
+        "assumed_positive_fault_r2_w": 0.0354,
+        "assumed_negative_fault_r2_w": 0.0667
+      },
+      {
+        "series_ohm": 3300,
+        "effective_high_v": 3.8,
+        "wire_cap_pf": 1000,
+        "filter_cap_pf": 400,
+        "rise_to_threshold_us": 6.7283,
+        "fall_from_steady_high_to_threshold_us": 0.7387,
+        "pulses": [
+          {
+            "command_high_us": 2,
+            "input_volts_at_end": 1.9381,
+            "crosses_rising_threshold": false,
+            "modeled_logic_high_us": 0
+          },
+          {
+            "command_high_us": 10,
+            "input_volts_at_end": 3.7583,
+            "crosses_rising_threshold": true,
+            "modeled_logic_high_us": 3.9946
+          },
+          {
+            "command_high_us": 20,
+            "input_volts_at_end": 3.7997,
+            "crosses_rising_threshold": true,
+            "modeled_logic_high_us": 14.0103
+          }
+        ],
+        "assumed_positive_fault_r2_current_ma": 3.9091,
+        "assumed_positive_fault_r2_w": 0.0504,
+        "assumed_negative_fault_r2_w": 0.0949
+      },
+      {
+        "series_ohm": 2200,
+        "effective_high_v": 3.8,
+        "wire_cap_pf": 1000,
+        "filter_cap_pf": 400,
+        "rise_to_threshold_us": 5.6926,
+        "fall_from_steady_high_to_threshold_us": 0.4925,
+        "pulses": [
+          {
+            "command_high_us": 2,
+            "input_volts_at_end": 2.245,
+            "crosses_rising_threshold": false,
+            "modeled_logic_high_us": 0
+          },
+          {
+            "command_high_us": 10,
+            "input_volts_at_end": 3.782,
+            "crosses_rising_threshold": true,
+            "modeled_logic_high_us": 4.7954
+          },
+          {
+            "command_high_us": 20,
+            "input_volts_at_end": 3.7999,
+            "crosses_rising_threshold": true,
+            "modeled_logic_high_us": 14.7999
+          }
+        ],
+        "assumed_positive_fault_r2_current_ma": 5.8636,
+        "assumed_positive_fault_r2_w": 0.0756,
+        "assumed_negative_fault_r2_w": 0.1424
+      },
+      {
+        "series_ohm": 4700,
+        "effective_high_v": 4.1,
+        "wire_cap_pf": 1000,
+        "filter_cap_pf": 400,
+        "rise_to_threshold_us": 6.0238,
+        "fall_from_steady_high_to_threshold_us": 1.2067,
+        "pulses": [
+          {
+            "command_high_us": 2,
+            "input_volts_at_end": 1.7647,
+            "crosses_rising_threshold": false,
+            "modeled_logic_high_us": 0
+          },
+          {
+            "command_high_us": 10,
+            "input_volts_at_end": 3.9954,
+            "crosses_rising_threshold": true,
+            "modeled_logic_high_us": 5.1304
+          },
+          {
+            "command_high_us": 20,
+            "input_volts_at_end": 4.098,
+            "crosses_rising_threshold": true,
+            "modeled_logic_high_us": 15.1819
+          }
+        ],
+        "assumed_positive_fault_r2_current_ma": 2.7447,
+        "assumed_positive_fault_r2_w": 0.0354,
+        "assumed_negative_fault_r2_w": 0.0667
+      },
+      {
+        "series_ohm": 3300,
+        "effective_high_v": 4.1,
+        "wire_cap_pf": 1000,
+        "filter_cap_pf": 400,
+        "rise_to_threshold_us": 4.9848,
+        "fall_from_steady_high_to_threshold_us": 0.8472,
+        "pulses": [
+          {
+            "command_high_us": 2,
+            "input_volts_at_end": 2.0785,
+            "crosses_rising_threshold": false,
+            "modeled_logic_high_us": 0
+          },
+          {
+            "command_high_us": 10,
+            "input_volts_at_end": 4.0547,
+            "crosses_rising_threshold": true,
+            "modeled_logic_high_us": 5.8466
+          },
+          {
+            "command_high_us": 20,
+            "input_volts_at_end": 4.0996,
+            "crosses_rising_threshold": true,
+            "modeled_logic_high_us": 15.8623
+          }
+        ],
+        "assumed_positive_fault_r2_current_ma": 3.9091,
+        "assumed_positive_fault_r2_w": 0.0504,
+        "assumed_negative_fault_r2_w": 0.0949
+      },
+      {
+        "series_ohm": 2200,
+        "effective_high_v": 4.1,
+        "wire_cap_pf": 1000,
+        "filter_cap_pf": 400,
+        "rise_to_threshold_us": 4.2006,
+        "fall_from_steady_high_to_threshold_us": 0.5648,
+        "pulses": [
+          {
+            "command_high_us": 2,
+            "input_volts_at_end": 2.4117,
+            "crosses_rising_threshold": false,
+            "modeled_logic_high_us": 0
+          },
+          {
+            "command_high_us": 10,
+            "input_volts_at_end": 4.0805,
+            "crosses_rising_threshold": true,
+            "modeled_logic_high_us": 6.3597
+          },
+          {
+            "command_high_us": 20,
+            "input_volts_at_end": 4.0999,
+            "crosses_rising_threshold": true,
+            "modeled_logic_high_us": 16.3642
+          }
+        ],
+        "assumed_positive_fault_r2_current_ma": 5.8636,
+        "assumed_positive_fault_r2_w": 0.0756,
+        "assumed_negative_fault_r2_w": 0.1424
+      }
+    ]
+  },
   "power_stage": {
     "a0_steady_state_peak_a": 4.323,
     "max_250mv_family_threshold_equivalent_a": 6.3425,
