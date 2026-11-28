@@ -1,6 +1,6 @@
 # HighBeam A1 - termika modułu LED
 
-Kandydat do schematu. [Zmiany połączeń](../hardware/thermal-a1.json) odnoszą się do [sterowania A1](../hardware/control-a1.json). Prąd nominalny w impulsie wynosi 0,907 A. NTC na module LED ma osobny powrót `TS_RET` do masy analogowej przy sterowniku. Prąd LED wraca przewodem `LED_K`.
+Właściciel 2026-11-29 przyjął nominalne progi pierwszego prototypu. [Zmiany połączeń](../hardware/thermal-a1.json) odnoszą się do [sterowania A1](../hardware/control-a1.json). Prąd nominalny w impulsie wynosi 0,907 A. NTC na module LED ma osobny powrót `TS_RET` do masy analogowej przy sterowniku. Prąd LED wraca przewodem `LED_K`.
 
 ## Budżet temperatur
 
@@ -8,7 +8,7 @@ Przy górnym scenariuszu Vf 3,6 V i obliczonym prądzie około 0,99 A przyjęto 
 
 Punkt odniesienia dla obudowy to opór cieplny podstawy do otoczenia około **1 K/W** z założeń A0 (75°C na podstawie, 40°C otoczenia, 35 W do odprowadzenia). Weryfikację wykonamy też bez wymuszonego przepływu. Czujnik umieszczamy na module po stronie LED, blisko pola lutowniczego emitera w najcieplejszym przewidywanym rejonie okręgu. Najcieplejsze miejsce potwierdzi przegląd rozmieszczenia i pomiar po montażu.
 
-## Połączenia i progi robocze
+## Połączenia i nastawy prototypu
 
 NTC `NCU18WF104F6SRB` jest wariantem Murata AEC-Q200. R10 = 220 kΩ zasila czujnik. U3A jako wtórnik odłącza od `TS` obciążenie układu histerezy i wzmacniacza. U3B z D3 nadal ogranicza IADJ. U4A wyłącza lampę przez `FAULT_OK` przy przegrzaniu lub zwarciu przewodów czujnika. U4B wykrywa przerwę, porównując surowe `TS` z odniesieniem blisko VREF. Dla −40°C model daje 49 mV minimalnego odstępu sprawnego czujnika od progu przerwy, a dla przerwy 43 mV odstępu po stronie usterki. Założony łączny prąd upływu wejścia i PCB to ±100 nA. Zawilgocenie PCB może go zmienić.
 
