@@ -1,4 +1,6 @@
 import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const read = name => JSON.parse(fs.readFileSync(new URL(name, import.meta.url), 'utf8'));
 const a0Inputs = read('./inputs.json');
@@ -57,7 +59,7 @@ const ovpCorners = [
   return [key, { trip_v: round(trip), release_v: round(trip - hysteresisA * top) }];
 });
 
-console.log(JSON.stringify({
+export const powerStudy = {
   led,
   typical: { led_current_a: current, voltage_and_power: typicalCases },
   design_envelope: {
@@ -93,4 +95,8 @@ console.log(JSON.stringify({
     'Initial capacitance tolerance and reference ripple ratings do not establish high frequency behavior, heating, or lifetime.',
     'OVP estimates use resistor and comparator bounds. Discharge, recovery, overshoot and PWM interactions require transient verification.'
   ]
-}, null, 2));
+};
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  console.log(JSON.stringify(powerStudy, null, 2));
+}
