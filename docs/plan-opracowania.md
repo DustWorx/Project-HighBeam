@@ -28,6 +28,8 @@ Przy decyzji dostajesz pytanie z krótkim uzasadnieniem, wykonalnymi wariantami,
 
 Projekt elektryczny można prowadzić przy roboczym obrysie. Dopasowanie mechaniczne i droga ciepła muszą być znane przed zamknięciem PCB. Biblioteki CAD można przygotowywać wcześniej dla wybranych części, równolegle z domykaniem pozostałych bloków.
 
+W etapie 5 rozmieszczam środki emiterów na okręgu zgodnie z [REQ-016](wymagania.md). Porównamy widok od przodu z obudową i potwierdzimy średnicę oraz odstępy. Na PCB sprawdzę miejsce na pola cieplne, ścieżki szeregu LED, mocowania i czujnik temperatury. Zgodność rozmieszczenia potwierdzę na rysunku montażowym.
+
 ## Co sprawdzimy na prototypie
 
 Przed próbami ustalimy wartości graniczne na podstawie wymagań, warunków pracy oraz możliwości stanowiska. Próby błędów planujemy z kontrolowanym źródłem i ograniczeniem energii.
