@@ -1,6 +1,6 @@
 # Wymagania projektu
 
-Stan: 2026-11-27. Poniższe wymagania pochodzą z rozmowy z właścicielem. Propozycje części i parametry przyjęte przez projektanta są oddzielone w opisie A0.
+Stan: 2026-11-28. Poniższe wymagania pochodzą z rozmowy z właścicielem. Propozycje części i parametry przyjęte przez projektanta są oddzielone w opisie A0.
 
 | ID | Ustalenie |
 | --- | --- |
@@ -19,6 +19,7 @@ Stan: 2026-11-27. Poniższe wymagania pochodzą z rozmowy z właścicielem. Prop
 | REQ-013 | Na zakończenie dostarczyć parametry interfejsu lampy potrzebne do dostosowania ECU. Ochrona ECU, dzielnik ADC, firmware i diagnostyka ECU pozostają po stronie właściciela. |
 | REQ-014 | Po przerwaniu przewodu PWM zasilona lampa ma świecić pełną jasnością. Lokalne ograniczenia i zabezpieczenia zachowują pierwszeństwo. Decyzja właściciela: 2026-11-27. |
 | REQ-015 | Przy przegrzewaniu modułu LED stopniowo ograniczać prąd, a przy dalszym wzroście temperatury wyłączyć LED. Automatycznie wznowić pracę po ostygnięciu. Progi i charakterystyka pozostają do wyliczenia i uzgodnienia. Decyzja właściciela: 2026-11-27. |
+| REQ-016 | Środki emiterów LED mają leżeć na obwodzie okręgu w widoku od przodu lampy. Średnicę, położenie środka i odstępy kątowe uzgodnimy przy rozmieszczaniu LED na PCB. Decyzja właściciela: 2026-11-28. |
 
 ## Parametry jeszcze nieustalone
 
