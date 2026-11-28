@@ -13,7 +13,7 @@ Aktualizacja: 2026-11-28. Właściciel podejmuje decyzje projektowe; projektant 
 | Wymagania funkcjonalne i interfejs | Zapisane; pozostały parametry szczegółowe | [Wymagania](wymagania.md) |
 | A0: architektura i punkt pracy | Przyjęta podstawa prac | [Opis A0](elektronika-a0.md), powtarzalne obliczenia prądu i mocy |
 | A1: PWM i ochrona lokalna | W opracowaniu; wymaga poprawek | [Przegląd A1](sterowanie-a1.md), model DC i [analiza krótkich impulsów](pwm-i-dlawik-a1.md) |
-| A1: stopień mocy | W opracowaniu | [Kandydat dławika 22 µH i ocena progów prądowych](pwm-i-dlawik-a1.md#dławik-i-limit-prądu) |
+| A1: stopień mocy | W opracowaniu | [Obliczenia dla wybranych LED oraz propozycje COUT i OVP](stopien-mocy-a1.md), [kandydat dławika 22 µH](pwm-i-dlawik-a1.md#dławik-i-limit-prądu) |
 | Zamknięcie pełnego schematu elektrycznego | Do wykonania | Odbiornik, termika, ochrona zasilania, FLT/SS/OVP, kompensacja i części mocy muszą tworzyć spójny układ |
 | Schemat i biblioteki Fusion Electronics | Nie rozpoczęto | Zweryfikowane symbole, piny i obudowy; ERC; potwierdzony import |
 | PCB i pakiet produkcyjny | Nie rozpoczęto | Uzgodnione chłodzenie, obrys, mocowania i połączenia; DRC oraz przegląd produkcyjny |
@@ -27,6 +27,7 @@ Aktualizacja: 2026-11-28. Właściciel podejmuje decyzje projektowe; projektant 
 | 2026-11-27 | Przerwa przewodu PWM: pełna jasność | Zachowujemy aktywny wysoki DIM i lokalne podciąganie; ochrona lampy ma pierwszeństwo |
 | 2026-11-27 | Przegrzewanie: stopniowe ściemnianie oraz awaryjne wyłączenie z automatycznym powrotem | Zachowujemy regulację IADJ i osobne wymuszenie wyłączenia; temperatury pozostają otwarte |
 | 2026-11-28 | Emitery LED na okręgu w widoku od przodu | Rozmieszczenie jest wymaganiem [REQ-016](wymagania.md). Średnicę i odstępy dobierzemy do wybranych emiterów, chłodzenia i dostępnego miejsca. |
+| 2026-11-28 | 8 × Cree XP-G4 `XPGEWT-01-0000-00000HME3` | 5000 K, CRI min. 80. Jeden szereg w układzie na okręgu. [Punkt pracy A1](stopien-mocy-a1.md). |
 
 ## Najbliższy rezultat prac
 
@@ -41,7 +42,6 @@ Następnie powstają biblioteki i schemat Fusion/EAGLE. Wymiary odłożone przez
 
 ## Decyzje i dane jeszcze otwarte
 
-- Wybór LED. Najbliższa propozycja dla obecnego szeregu to Cree XP-G4 `XPGEWT-01-0000-00000HME3`, 5000 K, CRI min. 80, z DigiKey. Opcja z TME, cztery emitery Hongli `HL-LM-PPL-1001I80-80-5000K`, zmienia moduł LED i punkt pracy drivera. Wybór właściciela pozostaje otwarty.
 - Temperatury pracy, charakterystyka ograniczania oraz progi wyłączenia i powrotu.
 - Rzeczywiste warunki napięciowe na zaciskach lampy; 9–16 V pozostaje obwiednią studium.
 - Konstrukcja cieplna i mechaniczna, końcowy podział płytek oraz sposób montażu elementów z polami spodnimi.
