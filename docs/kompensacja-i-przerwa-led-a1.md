@@ -31,13 +31,13 @@ Kiedy szereg LED zostaje otwarty przy aktywnym sterowaniu, napięcie boost może
 
 Obliczenia obejmują rozładowanie przez dzielnik i opcjonalny rezystor oraz prąd histerezy OVP do progu powrotu. Przy dalszym rozładowaniu zakładają utrzymanie blokady klucza i PDRV. Przykładowe 19 V jest punktem do oceny czasu, a docelowy próg musi wynikać z przebiegu prądu przy ponownym dołączeniu LED. Czasy nie obejmują rozruchu ani kolejnego cyklu zabezpieczenia. Po zatrzymaniu przetwornicy ścieżka przez dławik i diodę może podtrzymywać wyjście napięciem zbliżonym do wejściowego. Trzeba to sprawdzić przy wyznaczeniu progu.
 
-**Decyzja do uzgodnienia:** po przerwaniu szeregu możemy zastosować automatyczny powrót po rozładowaniu COUT oraz ponowny soft start albo utrzymać wyłączenie do cyklu zasilania. Rekomenduję kontrolowaną próbę automatycznego powrotu, żeby chwilowa przerwa złącza nie gasiła lampy do ręcznego resetu. Punktem wyjścia jest rezystor 22 kΩ i rozpatrzenie osobnego wstrzymania startu przy zdarzeniu OVP. Trzeba zweryfikować wykrycie OVP, blokadę PDRV i prąd klucza podczas rozruchu. Zwykłe przerwanie sygnału PWM nadal ma własne, uzgodnione zachowanie zgodnie z REQ-014.
+**Zatwierdzony jest kontrolowany automatyczny powrót.** [Projekt blokady powrotu A1](powrot-po-przerwie-led-a1.md) rozwija wariant z rezystorem 22 kΩ i wyznacza zakres progu zwolnienia blokady. Próby obejmą wykrycie OVP, blokadę PDRV i prąd klucza podczas rozruchu. Przerwa sygnału PWM ma zachowanie określone w REQ-014.
 
 ## Próby potrzebne do domknięcia
 
 - Przy działającej lampie przerwać szereg i zmierzyć VOUT, prąd klucza oraz GATE, PDRV, FLT i SS. Ustalić przepięcie ponad próg OVP i przebieg rozładowania.
 - Wznowić połączenie przed i po zwolnieniu blokady. Zmierzyć prąd szczytowy LED i ewentualny błysk. Powtórzyć próbę dla ciągłego żądania pełnej jasności i krótkich impulsów PWM.
-- Przy trwałej przerwie sprawdzić zachowanie w całej przewidzianej serii prób powrotu albo skuteczność blokady do resetu, zależnie od decyzji.
+- Przy trwałej przerwie sprawdzić zachowanie w kolejnych automatycznych próbach powrotu.
 - Przy ograniczonym prądzie po nagrzaniu oraz po skoku zasilania sprawdzić odpowiedź pętli i dostroić COMP na uzgodnionym zestawie COUT.
 
 Obliczenia można odtworzyć przez `node analysis/calculate.mjs` i `node analysis/a1-loop-opening.mjs`. [TI TPS92692, sekcje 8.3.14, 8.3.17 i 9.1.9–9.1.12](https://www.ti.com/lit/ds/symlink/tps92692.pdf)
