@@ -18,50 +18,69 @@ const filterPf = [100, 400];
 const pulseMicroseconds = [2, 10, 20];
 const round = value => Number(value.toFixed(4));
 
+function evaluateReceiver(highVolts, wireCapPf, filterCapPf, inputOhms, fallThresholdVolts) {
+  const wireCap = wireCapPf * 1e-12;
+  const filterCap = filterCapPf * 1e-12;
+  const sum = pullupOhms * wireCap + (pullupOhms + inputOhms) * filterCap;
+  const product = pullupOhms * inputOhms * wireCap * filterCap;
+  const slow = (sum + Math.sqrt(sum ** 2 - 4 * product)) / 2;
+  const fast = product / slow;
+  // Both capacitances begin charged to lowVolts. CMOS inputs draw no DC current here.
+  const filterVoltage = time => {
+    const fraction = 1 - (slow * Math.exp(-time / slow) - fast * Math.exp(-time / fast)) / (slow - fast);
+    return lowVolts + (highVolts - lowVolts) * fraction;
+  };
+  let left = 0;
+  let right = 64 * slow;
+  for (let i = 0; i < 48; i++) {
+    const half = (left + right) / 2;
+    if (filterVoltage(half) < risingThreshold) left = half;
+    else right = half;
+  }
+  const riseUs = (left + right) / 2 * 1e6;
+  const fallUs = voltage => inputOhms * filterCap * Math.log((voltage - lowVolts) / (fallThresholdVolts - lowVolts)) * 1e6;
+  const pulses = pulseMicroseconds.map(commandUs => {
+    const voltageAtEnd = filterVoltage(commandUs * 1e-6);
+    const switchesHigh = voltageAtEnd >= risingThreshold;
+    return {
+      command_high_us: commandUs,
+      input_volts_at_end: round(voltageAtEnd),
+      crosses_rising_threshold: switchesHigh,
+      modeled_logic_high_us: switchesHigh ? round(commandUs - riseUs + fallUs(voltageAtEnd)) : 0
+    };
+  });
+  return {
+    effective_high_v: highVolts, wire_cap_pf: wireCapPf, filter_cap_pf: filterCapPf,
+    rise_to_threshold_us: round(riseUs),
+    fall_from_steady_high_to_threshold_us: round(fallUs(highVolts)),
+    pulses
+  };
+}
+
 const cases = [];
 for (const highVolts of highScenarios) {
   for (const wireCapPf of harnessPf) {
     for (const filterCapPf of filterPf) {
-      const wireCap = wireCapPf * 1e-12;
-      const filterCap = filterCapPf * 1e-12;
-      const sum = pullupOhms * wireCap + (pullupOhms + seriesOhms) * filterCap;
-      const product = pullupOhms * seriesOhms * wireCap * filterCap;
-      const slow = (sum + Math.sqrt(sum ** 2 - 4 * product)) / 2;
-      const fast = product / slow;
-      // Both capacitances begin charged to lowVolts. CMOS inputs draw no DC current here.
-      const filterVoltage = time => {
-        const fraction = 1 - (slow * Math.exp(-time / slow) - fast * Math.exp(-time / fast)) / (slow - fast);
-        return lowVolts + (highVolts - lowVolts) * fraction;
-      };
-      let left = 0;
-      let right = 64 * slow;
-      for (let i = 0; i < 48; i++) {
-        const half = (left + right) / 2;
-        if (filterVoltage(half) < risingThreshold) left = half;
-        else right = half;
-      }
-      const riseUs = (left + right) / 2 * 1e6;
-      const fullFallUs = seriesOhms * filterCap * Math.log((highVolts - lowVolts) / (fallingThreshold - lowVolts)) * 1e6;
-      const pulses = pulseMicroseconds.map(commandUs => {
-        const voltageAtEnd = filterVoltage(commandUs * 1e-6);
-        const switchesHigh = voltageAtEnd >= risingThreshold;
-        const fallUs = switchesHigh
-          ? seriesOhms * filterCap * Math.log((voltageAtEnd - lowVolts) / (fallingThreshold - lowVolts)) * 1e6
-          : 0;
-        return {
-          command_high_us: commandUs,
-          input_volts_at_end: round(voltageAtEnd),
-          crosses_rising_threshold: switchesHigh,
-          modeled_logic_high_us: switchesHigh ? round(commandUs - riseUs + fallUs) : 0
-        };
-      });
-      cases.push({
-        effective_high_v: highVolts, wire_cap_pf: wireCapPf, filter_cap_pf: filterCapPf,
-        rise_to_threshold_us: round(riseUs),
-        fall_from_steady_high_to_threshold_us: round(fullFallUs),
-        pulses
-      });
+      cases.push(evaluateReceiver(highVolts, wireCapPf, filterCapPf, seriesOhms, fallingThreshold));
     }
+  }
+}
+
+const variantFallingThreshold = 2.3;
+const variantChecks = [];
+for (const highVolts of [3.8, 4.1]) {
+  for (const inputOhms of [seriesOhms, 3300, 2200]) {
+    const model = evaluateReceiver(highVolts, 1000, 400, inputOhms, variantFallingThreshold);
+    // Fixed clamp voltages for a resistor load comparison at the lamp terminals.
+    const positiveDrop = 18 - 5.1;
+    const negativeDrop = 18 - 0.3;
+    variantChecks.push({
+      series_ohm: inputOhms,
+      ...model,
+      assumed_positive_fault_r2_current_ma: round(1000 * positiveDrop / inputOhms),
+      assumed_positive_fault_r2_w: round(positiveDrop ** 2 / inputOhms),
+      assumed_negative_fault_r2_w: round(negativeDrop ** 2 / inputOhms)
+    });
   }
 }
 
@@ -81,6 +100,14 @@ const result = {
       count: cases.filter(entry => !entry.pulses.find(pulse => pulse.command_high_us === commandUs).crosses_rising_threshold).length,
       total_cases: cases.length
     }))
+  },
+  receiver_variants: {
+    status: 'Proposed parameters. The actual BAS70-Q and clamp characteristic are not modeled.',
+    falling_threshold_used_for_short_pulse_v: variantFallingThreshold,
+    assumed_wire_fault_volts: [-18, 18],
+    assumed_pwm_filter_clamp_volts: [-0.3, 5.1],
+    negative_fault_r1_w_without_diode_drop: round((18 + powerInputs.vref_v.max) ** 2 / pullupOhms),
+    cases: variantChecks
   },
   power_stage: {
     a0_steady_state_peak_a: powerResults.worst_inductor_peak.inductor_peak_a,
