@@ -6,7 +6,7 @@ Aktualizacja: 2026-11-28. Właściciel podejmuje decyzje projektowe; projektant 
 
 ## Bieżący etap
 
-**A1: w opracowaniu.** Powstał kandydat układu termicznego i robocze arkusze PDF dla modułu LED i termiki. Pozostałe bloki wymagają integracji przed wydaniem kompletu do odtworzenia w Fusion.
+**A1: w opracowaniu.** Uzgodniono robocze nastawy termiczne prototypu. Schemat referencyjny obejmuje moduł LED, termikę, wejście PWM i powrót po przerwie szeregu. Ochrona zasilania i stopień mocy wymagają osobnych arkuszy oraz integracji.
 
 | Etap | Stan | Dowód / warunek zakończenia |
 | --- | --- | --- |
@@ -15,7 +15,7 @@ Aktualizacja: 2026-11-28. Właściciel podejmuje decyzje projektowe; projektant 
 | A1: PWM i ochrona lokalna | W opracowaniu | [Odbiornik z komparatorem](odbiornik-pwm-a1.md), [kandydat toru termicznego](termika-a1.md), [przegląd A1](sterowanie-a1.md) |
 | A1: stopień mocy | W opracowaniu | [Punkt pracy, COUT i OVP](stopien-mocy-a1.md), [kandydat dławika 22 µH](pwm-i-dlawik-a1.md#dławik-i-limit-prądu), [kompensacja i przerwa LED](kompensacja-i-przerwa-led-a1.md) |
 | Zamknięcie pełnego schematu elektrycznego | Do wykonania | Odbiornik, termika, ochrona zasilania, FLT/SS/OVP, kompensacja i części mocy muszą tworzyć spójny układ |
-| Schemat referencyjny PDF i odtworzenie w Fusion Electronics | Pierwsze dwa arkusze PDF | Kompletny PDF ze zweryfikowanymi pinami i sieciami. Właściciel przerysowuje układ do Fusion i sprawdzamy zgodność oraz ERC. |
+| Schemat referencyjny PDF i odtworzenie w Fusion Electronics | Cztery robocze arkusze PDF | Kompletny PDF ze zweryfikowanymi pinami i sieciami. Właściciel przerysowuje układ do Fusion i sprawdzamy zgodność oraz ERC. |
 | PCB i pakiet produkcyjny | Nie rozpoczęto | Uzgodnione chłodzenie, obrys, mocowania i połączenia; DRC oraz przegląd produkcyjny |
 | Prototyp i pomiary | Nie rozpoczęto | Uruchomienie z ograniczeniem prądu, PWM, termika, awarie i pomiary zakłóceń |
 
@@ -30,13 +30,14 @@ Aktualizacja: 2026-11-28. Właściciel podejmuje decyzje projektowe; projektant 
 | 2026-11-28 | 8 × Cree XP-G4 `XPGEWT-01-0000-00000HME3` | 5000 K, CRI min. 80. Jeden szereg w układzie na okręgu. [Punkt pracy A1](stopien-mocy-a1.md). |
 | 2026-11-28 | Przerwa szeregu LED: kontrolowany automatyczny powrót | [REQ-017](wymagania.md). [Projekt blokady rozruchu podczas rozładowania COUT](powrot-po-przerwie-led-a1.md). |
 | 2026-11-28 | Przekazanie schematu w PDF. Odtworzenie w Fusion przez właściciela | [REQ-012](wymagania.md). PDF zawiera oznaczenia, sieci, wartości i numery pinów. |
+| 2026-11-29 | Nastawy termiczne prototypu: ograniczanie około 70°C, wyłączenie 83,5°C, powrót 74,6°C | Temperatury nominalne na czujniku NTC. [Model tolerancji i pomiary](termika-a1.md). |
 
 ## Najbliższy rezultat prac
 
 Zamknąć projekt elektryczny A1 i opracować kompletny PDF do odtworzenia w Fusion. Obejmuje to:
 
 1. Zweryfikowanie [kandydata odbiornika PWM](odbiornik-pwm-a1.md) pod kątem opóźnienia, odporności wejścia, rozruchu i współpracy z lokalnym `FAULT_OK`.
-2. Uzgodnienie roboczej [charakterystyki termicznej](termika-a1.md) i ostateczna kontrola progów po ocenie różnicy złącze–NTC i pełnej tabeli R/T.
+2. Weryfikacja zaakceptowanej [charakterystyki termicznej](termika-a1.md) po ocenie różnicy złącze–NTC i pełnej tabeli R/T.
 3. Zamknięcie ochrony wejścia lampy i powiązania FLT/SS/OVP z szeregowym MOSFET-em.
 4. Weryfikacja kandydatów dławika, kondensatorów i kompensacji pętli; bilans strat.
 
