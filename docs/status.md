@@ -13,7 +13,7 @@ Aktualizacja: 2026-11-28. Właściciel podejmuje decyzje projektowe; projektant 
 | Wymagania funkcjonalne i interfejs | Zapisane; pozostały parametry szczegółowe | [Wymagania](wymagania.md) |
 | A0: architektura i punkt pracy | Przyjęta podstawa prac | [Opis A0](elektronika-a0.md), powtarzalne obliczenia prądu i mocy |
 | A1: PWM i ochrona lokalna | W opracowaniu; wymaga poprawek | [Przegląd A1](sterowanie-a1.md), model DC i [analiza krótkich impulsów](pwm-i-dlawik-a1.md) |
-| A1: stopień mocy | W opracowaniu | [Obliczenia dla wybranych LED oraz propozycje COUT i OVP](stopien-mocy-a1.md), [kandydat dławika 22 µH](pwm-i-dlawik-a1.md#dławik-i-limit-prądu) |
+| A1: stopień mocy | W opracowaniu | [Punkt pracy, COUT i OVP](stopien-mocy-a1.md), [kandydat dławika 22 µH](pwm-i-dlawik-a1.md#dławik-i-limit-prądu), [kompensacja i przerwa LED](kompensacja-i-przerwa-led-a1.md) |
 | Zamknięcie pełnego schematu elektrycznego | Do wykonania | Odbiornik, termika, ochrona zasilania, FLT/SS/OVP, kompensacja i części mocy muszą tworzyć spójny układ |
 | Schemat i biblioteki Fusion Electronics | Nie rozpoczęto | Zweryfikowane symbole, piny i obudowy; ERC; potwierdzony import |
 | PCB i pakiet produkcyjny | Nie rozpoczęto | Uzgodnione chłodzenie, obrys, mocowania i połączenia; DRC oraz przegląd produkcyjny |
@@ -36,11 +36,13 @@ Zamknąć projekt elektryczny A1 do przepisania do CAD. Obejmuje to:
 1. Usunięcie braków odbiornika PWM opisanych w przeglądzie A1, w tym wpływu pojemności zabezpieczeń i różnicy mas.
 2. Wyliczenie termiki na podstawie temperatury złącza LED oraz dobranie progów i reakcji na uszkodzenie czujnika.
 3. Zamknięcie ochrony wejścia lampy i powiązania FLT/SS/OVP z szeregowym MOSFET-em.
-4. Dobór konkretnego dławika, kondensatorów i kompensacji pętli; bilans strat.
+4. Weryfikacja kandydatów dławika, kondensatorów i kompensacji pętli; bilans strat.
 
 Następnie powstają biblioteki i schemat Fusion/EAGLE. Wymiary odłożone przez właściciela nie blokują obecnego etapu elektrycznego. Nie ma potrzeby ponownego uzgadniania konstrukcji ECU.
 
 ## Decyzje i dane jeszcze otwarte
+
+- Reakcja na przerwę szeregu LED. Do wyboru kontrolowany automatyczny powrót po rozładowaniu COUT lub blokada do cyklu zasilania.
 
 - Temperatury pracy, charakterystyka ograniczania oraz progi wyłączenia i powrotu.
 - Rzeczywiste warunki napięciowe na zaciskach lampy; 9–16 V pozostaje obwiednią studium.
