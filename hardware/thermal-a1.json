@@ -1,5 +1,11 @@
 {
-  "status": "candidate_for_schematic_review",
+  "status": "prototype_targets_accepted_validation_pending",
+  "prototype_targets": {
+    "accepted_on": "2026-11-29",
+    "sensor_foldback_start_approx_c": 70,
+    "sensor_shutdown_nominal_c": 83.5,
+    "sensor_restart_nominal_c": 74.6
+  },
   "parts_changed_in_control_a1": {
     "R10": { "ohm": 220000, "pins": ["VREF5", "TS"] },
     "R11": { "ohm": 165000, "pins": ["TS_BUF", "OP_PLUS"] },
