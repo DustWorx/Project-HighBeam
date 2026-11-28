@@ -1,6 +1,6 @@
 # Status projektu HighBeam
 
-Aktualizacja: 2026-11-27. Właściciel podejmuje decyzje projektowe; projektant przygotowuje warianty, obliczenia i realizację. Publikowanie postępów w Git jest już autoryzowane.
+Aktualizacja: 2026-11-28. Właściciel podejmuje decyzje projektowe; projektant przygotowuje warianty, obliczenia i realizację. Publikowanie postępów w Git jest już autoryzowane.
 
 [Plan opracowania lampy](plan-opracowania.md) opisuje pełny proces, podział odpowiedzialności i warunki zakończenia etapów.
 
@@ -26,6 +26,7 @@ Aktualizacja: 2026-11-27. Właściciel podejmuje decyzje projektowe; projektant 
 | 2026-11-27 | Kontynuacja wariantu A0 i zgoda na publikowanie w Git | A0 jest podstawą prac, nie zwolnieniem do produkcji |
 | 2026-11-27 | Przerwa przewodu PWM: pełna jasność | Zachowujemy aktywny wysoki DIM i lokalne podciąganie; ochrona lampy ma pierwszeństwo |
 | 2026-11-27 | Przegrzewanie: stopniowe ściemnianie oraz awaryjne wyłączenie z automatycznym powrotem | Zachowujemy regulację IADJ i osobne wymuszenie wyłączenia; temperatury pozostają otwarte |
+| 2026-11-28 | Emitery LED na okręgu w widoku od przodu | Rozmieszczenie jest wymaganiem [REQ-016](wymagania.md). Średnicę i odstępy dobierzemy do wybranych emiterów, chłodzenia i dostępnego miejsca. |
 
 ## Najbliższy rezultat prac
 
