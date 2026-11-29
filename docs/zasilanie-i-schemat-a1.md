@@ -27,7 +27,7 @@ R47 i R51 prowadź Kelvinem odpowiednio do IS/GND i CSP/CSN. C47 pozostaje DNP n
 
 ## Odtworzenie
 
-Model: `node analysis/a1-input-guard.mjs`. Schemat PDF (Python z ReportLab, fonty Arial): `python hardware/render-schematic.py . HighBeam_A1.pdf`. Przed PCB porównamy sieci odtworzone w Fusion z arkuszami i wykonamy ERC. Typy złączy, obudowa i wymiar okręgu LED pozostają do doboru.
+Model uruchomisz poleceniem `node analysis/a1-input-guard.mjs`. Jeden arkusz A3 z całym połączonym schematem generuje polecenie `python hardware/render-a3.py HighBeam_A1_schemat_A3.pdf` (Python z ReportLab i fontami Arial). Długie połączenia wykorzystują etykiety wspólnych sieci. Kropka wskazuje elektryczne połączenie przewodów. Przed PCB porównamy sieci odtworzone w Fusion z PDF i wykonamy ERC. Typy złączy, obudowa i wymiar okręgu LED pozostają do doboru.
 
 - [TI LM7480-Q1, piny, progi i układ ze wspólnym drenem](https://www.ti.com/lit/ds/symlink/lm7480-q1.pdf)
 - [TI TPS92692-Q1, rysunek aplikacyjny boost i zabezpieczenia](https://www.ti.com/lit/ds/symlink/tps92692.pdf)
