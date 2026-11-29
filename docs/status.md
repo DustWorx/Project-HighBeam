@@ -6,7 +6,7 @@ Aktualizacja: 2026-11-29. Właściciel podejmuje decyzje projektowe; projektant 
 
 ## Bieżący etap
 
-**A1: komplet roboczych arkuszy schematu elektrycznego.** Do modułu LED, termiki, PWM i powrotu po przerwie dodano ochronę zasilania, stopień mocy, konfigurację TPS92692 i detektory VIN. Weryfikacja krytycznych stanów przejściowych pozostaje otwarta.
+**A1: kompletny roboczy schemat elektryczny na jednym arkuszu A3.** Symbole tworzą połączony rysunek całej lampy. Weryfikacja krytycznych stanów przejściowych pozostaje otwarta.
 
 | Etap | Stan | Dowód / warunek zakończenia |
 | --- | --- | --- |
@@ -15,7 +15,7 @@ Aktualizacja: 2026-11-29. Właściciel podejmuje decyzje projektowe; projektant 
 | A1: PWM i ochrona lokalna | W opracowaniu | [Odbiornik z komparatorem](odbiornik-pwm-a1.md), [kandydat toru termicznego](termika-a1.md), [przegląd A1](sterowanie-a1.md) |
 | A1: stopień mocy | W opracowaniu | [Punkt pracy, COUT i OVP](stopien-mocy-a1.md), [kandydat dławika 22 µH](pwm-i-dlawik-a1.md#dławik-i-limit-prądu), [kompensacja i przerwa LED](kompensacja-i-przerwa-led-a1.md) |
 | Zamknięcie pełnego schematu elektrycznego | Kandydat A1 do przeglądu | [Ochrona zasilania, sieci stopnia mocy i punkty walidacji](zasilanie-i-schemat-a1.md) |
-| Schemat referencyjny PDF i odtworzenie w Fusion Electronics | Osiem roboczych arkuszy PDF | Właściciel odtwarza układ w Fusion. Sprawdzamy zgodność połączeń, elementy, footprints i ERC przed PCB. |
+| Schemat referencyjny PDF i odtworzenie w Fusion Electronics | Jeden arkusz A3 w PDF | Właściciel odtwarza układ w Fusion. Sprawdzamy zgodność połączeń, elementy, footprints i ERC przed PCB. |
 | PCB i pakiet produkcyjny | Nie rozpoczęto | Uzgodnione chłodzenie, obrys, mocowania i połączenia; DRC oraz przegląd produkcyjny |
 | Prototyp i pomiary | Nie rozpoczęto | Uruchomienie z ograniczeniem prądu, PWM, termika, awarie i pomiary zakłóceń |
 
