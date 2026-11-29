@@ -1,12 +1,12 @@
 # Status projektu HighBeam
 
-Aktualizacja: 2026-11-28. Właściciel podejmuje decyzje projektowe; projektant przygotowuje warianty, obliczenia i realizację. Publikowanie postępów w Git jest już autoryzowane.
+Aktualizacja: 2026-11-29. Właściciel podejmuje decyzje projektowe; projektant przygotowuje warianty, obliczenia i realizację. Publikowanie postępów w Git jest już autoryzowane.
 
 [Plan opracowania lampy](plan-opracowania.md) opisuje pełny proces, podział odpowiedzialności i warunki zakończenia etapów.
 
 ## Bieżący etap
 
-**A1: w opracowaniu.** Uzgodniono robocze nastawy termiczne prototypu. Schemat referencyjny obejmuje moduł LED, termikę, wejście PWM i powrót po przerwie szeregu. Ochrona zasilania i stopień mocy wymagają osobnych arkuszy oraz integracji.
+**A1: komplet roboczych arkuszy schematu elektrycznego.** Do modułu LED, termiki, PWM i powrotu po przerwie dodano ochronę zasilania, stopień mocy, konfigurację TPS92692 i detektory VIN. Weryfikacja krytycznych stanów przejściowych pozostaje otwarta.
 
 | Etap | Stan | Dowód / warunek zakończenia |
 | --- | --- | --- |
@@ -14,8 +14,8 @@ Aktualizacja: 2026-11-28. Właściciel podejmuje decyzje projektowe; projektant 
 | A0: architektura i punkt pracy | Przyjęta podstawa prac | [Opis A0](elektronika-a0.md), powtarzalne obliczenia prądu i mocy |
 | A1: PWM i ochrona lokalna | W opracowaniu | [Odbiornik z komparatorem](odbiornik-pwm-a1.md), [kandydat toru termicznego](termika-a1.md), [przegląd A1](sterowanie-a1.md) |
 | A1: stopień mocy | W opracowaniu | [Punkt pracy, COUT i OVP](stopien-mocy-a1.md), [kandydat dławika 22 µH](pwm-i-dlawik-a1.md#dławik-i-limit-prądu), [kompensacja i przerwa LED](kompensacja-i-przerwa-led-a1.md) |
-| Zamknięcie pełnego schematu elektrycznego | Do wykonania | Odbiornik, termika, ochrona zasilania, FLT/SS/OVP, kompensacja i części mocy muszą tworzyć spójny układ |
-| Schemat referencyjny PDF i odtworzenie w Fusion Electronics | Cztery robocze arkusze PDF | Kompletny PDF ze zweryfikowanymi pinami i sieciami. Właściciel przerysowuje układ do Fusion i sprawdzamy zgodność oraz ERC. |
+| Zamknięcie pełnego schematu elektrycznego | Kandydat A1 do przeglądu | [Ochrona zasilania, sieci stopnia mocy i punkty walidacji](zasilanie-i-schemat-a1.md) |
+| Schemat referencyjny PDF i odtworzenie w Fusion Electronics | Osiem roboczych arkuszy PDF | Właściciel odtwarza układ w Fusion. Sprawdzamy zgodność połączeń, elementy, footprints i ERC przed PCB. |
 | PCB i pakiet produkcyjny | Nie rozpoczęto | Uzgodnione chłodzenie, obrys, mocowania i połączenia; DRC oraz przegląd produkcyjny |
 | Prototyp i pomiary | Nie rozpoczęto | Uruchomienie z ograniczeniem prądu, PWM, termika, awarie i pomiary zakłóceń |
 
@@ -34,11 +34,11 @@ Aktualizacja: 2026-11-28. Właściciel podejmuje decyzje projektowe; projektant 
 
 ## Najbliższy rezultat prac
 
-Zamknąć projekt elektryczny A1 i opracować kompletny PDF do odtworzenia w Fusion. Obejmuje to:
+Zweryfikować schemat A1 przed zwolnieniem do projektu płytki. Obejmuje to:
 
 1. Zweryfikowanie [kandydata odbiornika PWM](odbiornik-pwm-a1.md) pod kątem opóźnienia, odporności wejścia, rozruchu i współpracy z lokalnym `FAULT_OK`.
 2. Weryfikacja zaakceptowanej [charakterystyki termicznej](termika-a1.md) po ocenie różnicy złącze–NTC i pełnej tabeli R/T.
-3. Zamknięcie ochrony wejścia lampy i powiązania FLT/SS/OVP z szeregowym MOSFET-em.
+3. Zweryfikowanie prądu ładowania, SOA Q4 i progu odcięcia VIN, a na wyjściu impulsu z COUT przy zwarciu i zadziałania FLT/SS/PDRV.
 4. Weryfikacja kandydatów dławika, kondensatorów i kompensacji pętli; bilans strat.
 
 Po wydaniu kompletnego PDF właściciel odtwarza schemat w Fusion Electronics. Przegląd po odtworzeniu obejmie biblioteki, zgodność połączeń z PDF oraz ERC. Wymiary odłożone przez właściciela nie blokują obecnego etapu elektrycznego.
@@ -47,7 +47,7 @@ Po wydaniu kompletnego PDF właściciel odtwarza schemat w Fusion Electronics. P
 
 - Próg powrotu po przerwie szeregu LED, zachowanie przy krótkiej przerwie przed wykryciem OVP i szczyt prądu po ponownym dołączeniu.
 
-- Temperatury pracy, charakterystyka ograniczania oraz progi wyłączenia i powrotu.
+- Pomiar gradientu złącze–NTC i potwierdzenie osiąganych progów.
 - Rzeczywiste warunki napięciowe na zaciskach lampy; 9–16 V pozostaje obwiednią studium.
 - Konstrukcja cieplna i mechaniczna, końcowy podział płytek oraz sposób montażu elementów z polami spodnimi.
 - Nastawy trzech trybów jasności po pomiarach.
