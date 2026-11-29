@@ -1,0 +1,76 @@
+{
+  "status": "integrated_prototype_candidate",
+  "input": {
+    "parts": {
+      "J1": { "pins": { "1": "VBAT", "2": "GND", "3": "PWM_WIRE" } },
+      "D5": { "mpn": "TPSMC28CA-EVR", "pins": { "1": "VBAT", "2": "GND" }, "bidirectional": true },
+      "Q3": { "mpn": "SQJ402EP-T1_GE3", "pins": { "G": "DGATE", "D": "IDEAL_C", "S": "VBAT" } },
+      "Q4": { "mpn": "SQJ402EP-T1_GE3", "pins": { "G": "HGATE", "D": "IDEAL_C", "S": "VIN" } },
+      "U8": {
+        "mpn": "LM74800QDRRRQ1",
+        "pins": { "1": "DGATE", "2": "VBAT", "3": "IDEAL_C", "4": "IDEAL_C", "5": "INPUT_OV", "6": "IDEAL_C", "7": "GND", "8": "HGATE", "9": "VIN", "10": "IDEAL_C", "11": "CP_CAP", "12": "IDEAL_C", "EP": "NC" }
+      },
+      "R70": { "ohm": 71500, "tolerance": 0.01, "from": "IDEAL_C", "to": "INPUT_OV" },
+      "R71": { "ohm": 4990, "tolerance": 0.01, "from": "INPUT_OV", "to": "GND" },
+      "R72": { "ohm": 1000, "from": "HGATE", "to": "INRUSH_RC" },
+      "C70": { "f": 1e-7, "volts": 100, "from": "VBAT", "to": "GND" },
+      "C71": { "f": 1e-7, "volts": 100, "from": "IDEAL_C", "to": "GND" },
+      "C72": { "f": 2.2e-7, "volts": 50, "from": "CP_CAP", "to": "IDEAL_C" },
+      "C73": { "f": 1e-8, "volts": 100, "from": "INRUSH_RC", "to": "GND" },
+      "C74": { "f": 4.7e-5, "volts": 63, "mpn": "EEH-ZT1J470P", "from": "VIN", "to": "GND", "polarized": true },
+      "C75": { "f": 2.2e-6, "volts": 100, "mpn": "CGA6N3X7R2A225K230AE", "from": "VIN", "to": "GND" },
+      "C76": { "f": 2.2e-6, "volts": 100, "mpn": "CGA6N3X7R2A225K230AE", "from": "VIN", "to": "GND" }
+    }
+  },
+  "boost": {
+    "parts": {
+      "U1": {
+        "mpn": "TPS92692QPWPRQ1",
+        "pins": { "1": "VIN_IC", "2": "VREF5", "3": "RESTART_OK", "4": "SS", "5": "GND", "6": "RT_SET", "7": "COMP", "8": "IMON", "9": "IADJ", "10": "DIM", "11": "RAMP_SET", "12": "PDRV", "13": "CSN", "14": "CSP", "15": "BOOST_OV", "16": "SLOPE_SET", "17": "GND", "18": "IS", "19": "GATE", "20": "VCC7V5", "EP": "GND" }
+      },
+      "L1": { "h": 2.2e-5, "mpn": "XAL1080-223MED", "from": "VIN", "to": "SW_BOOST" },
+      "D4": { "mpn": "STPS5L60S", "pins": { "A": "SW_BOOST", "K": "BOOST_OUT" } },
+      "Q1": { "mpn": "CSD18543Q3A", "pins": { "G": "Q1_G", "D": "SW_BOOST", "S": "SW_RETURN" } },
+      "Q2": { "mpn": "DMPH6250SQ-7", "pins": { "G": "PDRV", "D": "LED_A", "S": "LED_SENSE_N" } },
+      "R40": { "ohm": 10, "from": "VIN", "to": "VIN_IC" },
+      "R41": { "ohm": 20000, "from": "RT_SET", "to": "GND" },
+      "R42": { "ohm": 249000, "from": "RAMP_SET", "to": "GND" },
+      "R43": { "ohm": 140000, "from": "SLOPE_SET", "to": "GND" },
+      "R44": { "ohm": 680, "from": "COMP", "to": "COMP_RC" },
+      "R45": { "ohm": 130000, "tolerance": 0.01, "from": "BOOST_OUT", "to": "BOOST_OV" },
+      "R46": { "ohm": 5100, "tolerance": 0.01, "from": "BOOST_OV", "to": "GND" },
+      "R47": { "ohm": 0.043, "tolerance": 0.01, "minimum_rated_w": 1, "from": "SW_RETURN", "to": "GND" },
+      "R48": { "ohm": 100, "from": "SW_RETURN", "to": "IS" },
+      "R49": { "ohm": 4.7, "from": "GATE", "to": "Q1_G" },
+      "R50": { "ohm": 100000, "from": "Q1_G", "to": "SW_RETURN" },
+      "R51": { "ohm": 0.11, "tolerance": 0.01, "minimum_rated_w": 0.5, "from": "BOOST_OUT", "to": "LED_SENSE_N" },
+      "R52": { "ohm": 10, "from": "BOOST_OUT", "to": "CSP" },
+      "R53": { "ohm": 10, "from": "LED_SENSE_N", "to": "CSN" },
+      "R54": { "ohm": 100000, "from": "PDRV", "to": "LED_SENSE_N" },
+      "C40": { "f": 1e-8, "volts": 100, "from": "VIN_IC", "to": "GND" },
+      "C41": { "f": 2.2e-6, "volts": 25, "from": "VREF5", "to": "GND" },
+      "C42": { "f": 2.2e-6, "volts": 25, "from": "VCC7V5", "to": "GND" },
+      "C43": { "f": 3.3e-7, "from": "COMP_RC", "to": "GND" },
+      "C44": { "f": 3.3e-9, "from": "COMP", "to": "GND" },
+      "C45": { "f": 1e-9, "from": "IMON", "to": "GND" },
+      "C46": { "f": 1e-9, "from": "IS", "to": "GND" },
+      "C47": { "f": 1e-9, "from": "CSP", "to": "CSN", "stuff": "DNP" },
+      "C48": { "f": 4.7e-5, "volts": 63, "mpn": "EEH-ZT1J470P", "from": "BOOST_OUT", "to": "GND", "polarized": true },
+      "C49": { "f": 2.2e-6, "volts": 100, "mpn": "CGA6N3X7R2A225K230AE", "from": "BOOST_OUT", "to": "GND" },
+      "C50": { "f": 2.2e-6, "volts": 100, "mpn": "CGA6N3X7R2A225K230AE", "from": "BOOST_OUT", "to": "GND" }
+    },
+    "return_jumpers": { "LED_K": "GND at power return", "TS_RET": "GND at analog return" }
+  },
+  "conditions": {
+    "engineered_vin_connector_dc_v": [9, 16],
+    "input_ov_rise_v": [1.195, 1.231, 1.267],
+    "input_ov_fall_v": [1.091, 1.13, 1.159],
+    "input_ov_bias_a_max": 2e-7,
+    "inrush_gate_current_a": [3.9e-5, 5.5e-5, 7.5e-5],
+    "inrush_cap_tolerance": 0.1,
+    "inrush_charged_cap_f": [7.5e-5, 1.23e-4],
+    "path_resistance_hot_budget_ohm": 0.045,
+    "tvs_clamp_test_v": 45.4,
+    "tvs_clamp_test_a": 33
+  }
+}
