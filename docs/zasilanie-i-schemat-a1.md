@@ -27,7 +27,20 @@ R47 i R51 prowadź Kelvinem odpowiednio do IS/GND i CSP/CSN. C47 pozostaje DNP n
 
 ## Odtworzenie
 
-Model uruchomisz poleceniem `node analysis/a1-input-guard.mjs`. Jeden arkusz A3 z całym połączonym schematem generuje polecenie `python hardware/render-a3.py HighBeam_A1_schemat_A3.pdf` (Python z ReportLab i fontami Arial). Długie połączenia wykorzystują etykiety wspólnych sieci. Kropka wskazuje elektryczne połączenie przewodów. Przed PCB porównamy sieci odtworzone w Fusion z PDF i wykonamy ERC. Typy złączy, obudowa i wymiar okręgu LED pozostają do doboru.
+Model uruchomisz poleceniem `node analysis/a1-input-guard.mjs`. Schemat z ośmioma arkuszami A3 generuje polecenie `python hardware/render-a3.py HighBeam_A1_schemat_arkusze_A3.pdf` (Python z ReportLab i fontami Arial). Porty o tej samej nazwie oznaczają tę samą sieć. Numery pod portem wskazują pozostałe arkusze tej sieci i działają jako odsyłacze w PDF. Kropka wskazuje elektryczne połączenie przewodów.
+
+| Arkusz | Obwód |
+| --- | --- |
+| 1 | Wejście 12 V i zabezpieczenia |
+| 2 | Przetwornica boost i wyjście LED |
+| 3 | Sterownik TPS92692-Q1 |
+| 4 | Odbiornik PWM |
+| 5 | Ochrona termiczna |
+| 6 | Nadzór napięcia VIN |
+| 7 | Powrót po przerwie szeregu LED |
+| 8 | Moduł LED i czujnik NTC |
+
+Przed PCB porównamy sieci odtworzone w Fusion z PDF i wykonamy ERC. Typy złączy, obudowa i wymiar okręgu LED pozostają do doboru.
 
 - [TI LM7480-Q1, piny, progi i układ ze wspólnym drenem](https://www.ti.com/lit/ds/symlink/lm7480-q1.pdf)
 - [TI TPS92692-Q1, rysunek aplikacyjny boost i zabezpieczenia](https://www.ti.com/lit/ds/symlink/tps92692.pdf)
