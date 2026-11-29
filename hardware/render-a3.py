@@ -1,4 +1,4 @@
-"""Render the HighBeam A1 netlist as one connected A3 schematic."""
+"""Render the HighBeam A1 netlist as connected A3 sheets."""
 import json
 import sys
 from collections import defaultdict
@@ -17,6 +17,14 @@ INK = HexColor('#151b22')
 WIRE = HexColor('#166150')
 NOTE = HexColor('#4f5a68')
 LIGHT = HexColor('#aeb8be')
+PORT_PAGES = {
+    'VIN': (1, 2, 3, 6), 'PWM_WIRE': (1, 4), 'BOOST_OUT': (2, 7),
+    'GATE': (2, 3), 'IS': (2, 3), 'BOOST_OV': (2, 3), 'CSP': (2, 3),
+    'CSN': (2, 3), 'PDRV': (2, 3), 'LED_A': (2, 8),
+    'VREF5': (3, 4, 5, 6, 7), 'VCC7V5': (3, 4, 5, 7),
+    'DIM': (3, 4), 'IADJ': (3, 5), 'SS': (3, 7), 'RESTART_OK': (3, 7),
+    'FAULT_OK': (4, 5, 6), 'TS': (5, 8),
+}
 
 
 def coord(p):
@@ -77,12 +85,16 @@ class Schematic:
         pdfmetrics.registerFont(TTFont('Regular', str(font / 'arial.ttf')))
         pdfmetrics.registerFont(TTFont('Bold', str(font / 'arialbd.ttf')))
         self.d = Canvas(str(filename), pagesize=landscape(A3), invariant=True)
-        self.d.setTitle('Project HighBeam A1 - schemat elektryczny na jednym arkuszu A3')
+        self.d.setTitle('Project HighBeam A1 - schemat elektryczny, arkusze A3')
         self.d.setAuthor('Project HighBeam')
         self.pins = {}
         self.segments = []
         self.tags = []
         self.text_bounds = []
+        self.port_refs = set()
+        self.drawn_pins = {}
+        self.net_pages = defaultdict(set)
+        self.page = 0
 
     @staticmethod
     def xy(point):
@@ -143,6 +155,39 @@ class Schematic:
             self.text((x - 0.9, y - 0.9), net, 6.2, True, 'right', WIRE)
         else:
             self.text((x + 0.9, y - 0.9), net, 6.2, True, 'left', WIRE)
+
+    def port(self, net, at, side='right'):
+        targets = [page for page in PORT_PAGES[net] if page != self.page]
+        assert self.page in PORT_PAGES[net]
+        assert net not in self.port_refs, ('repeated intersheet port',self.page,net)
+        self.port_refs.add(net)
+        self.tags.append((net, coord(at)))
+        x, y = at
+        size, h = 6.2, 1.62
+        width = pdfmetrics.stringWidth(net, 'Bold', size) / MM + 4.1
+        left = x - width if side == 'left' else x
+        right = left + width
+        self.stroke([(left,y),(left+1.1,y-h),(right-1.1,y-h),(right,y),
+                     (right-1.1,y+h),(left+1.1,y+h),(left,y)],WIRE,.58)
+        self.text(((left+right)/2,y+.73),net,size,True,'center',WIRE)
+        reference = 'ark. ' + ', '.join(map(str, targets))
+        foot, ref_size = y+h+2.05, 5.4
+        center = (left+right)/2
+        self.text((center,foot),reference,ref_size,False,'center',NOTE)
+
+        def length(text):
+            return pdfmetrics.stringWidth(text,'Regular',ref_size)/MM
+
+        start = center-length(reference)/2+length('ark. ')
+        for target in targets:
+            end = start+length(str(target))
+            self.d.linkRect('',f'arkusz-{target}',(*self.xy((start,foot+.6)),*self.xy((end,foot-1.55))),
+                            relative=1,thickness=0)
+            start = end+length(', ')
+
+    def port_wire(self, net, *points, side='right'):
+        self.line(net, *points)
+        self.port(net,points[-1],side)
 
     def ground(self, pos, net='GND'):
         self.tags.append((net, coord(pos)))
@@ -211,7 +256,9 @@ class Schematic:
                 self.d.setLineWidth(0.55)
                 self.d.arc(*self.xy((xx,y + .95)), *self.xy((xx + half / 2,y - .95)), 0, 180)
         display = value(p) if label is None else label
-        if dx:
+        if symbol == 'led' and dx:
+            self.text((x,y+3.2),ref,6.3,True,'center')
+        elif dx:
             self.text((x, y - 2.0), f'{ref}  {display}' if compact else ref, 6.3, True, 'center')
             if display and not compact:
                 self.text((x, y + 3.2), display, 5.85, False, 'center')
@@ -302,15 +349,17 @@ class Schematic:
     def section(self, x, y, title):
         self.text((x,y),title,8.4,True,color=NOTE)
 
-    def finish(self):
-        numbered = {(ref,pin) for ref, part in self.parts.items() for pin in part['pins']}
-        assert set(self.pins) == numbered, (sorted(numbered - self.pins.keys()), sorted(self.pins.keys() - numbered))
+    def finish_page(self):
+        duplicate = self.pins.keys() & self.drawn_pins.keys()
+        assert not duplicate, ('pins reused across pages',self.page,sorted(duplicate))
+        self.drawn_pins.update(self.pins)
         by_net = defaultdict(set)
         for ref_pin, pos in self.pins.items():
             ref, pin = ref_pin
             net = self.parts[ref]['pins'][pin]
             if pos is not None and net != 'NC':
                 by_net[net].add(pos)
+                self.net_pages[net].add(self.page)
         for net, p in self.tags:
             by_net[net].add(p)
         for net, a, b in self.segments:
@@ -361,9 +410,12 @@ class Schematic:
                 if group != points and not group & labels[net]:
                     islands.append((net,sorted(group)))
         assert not islands, ('unlabeled islands',islands)
+        expected_ports = {net for net,pages in PORT_PAGES.items() if self.page in pages}
+        assert self.port_refs == expected_ports, ('ports on sheet',self.page,expected_ports-self.port_refs,self.port_refs-expected_ports)
         covered = []
         for i, (label, l, t, r, b) in enumerate(self.text_bounds):
-            assert 5 <= l < r <= 415 and 5 <= t < b <= 292, ('out of frame', label, l, t, r, b)
+            x,y,k = self.placement
+            assert 13 <= x+k*l < x+k*r <= 407 and 36 <= y+k*t < y+k*b <= 258, ('out of frame',self.page,label,l,t,r,b)
             for other, ll, tt, rr, bb in self.text_bounds[i+1:]:
                 assert min(r,rr) - max(l,ll) <= .15 or min(b,bb) - max(t,tt) <= .15, ('label overlap',label,other)
             for net, a, z in self.segments:
@@ -373,14 +425,26 @@ class Schematic:
                     hit = t + .2 < a[1] < b - .2 and min(r,max(a[0],z[0])) - max(l,min(a[0],z[0])) > .45
                 if hit:
                     covered.append((label,net,a,z))
-        assert not covered, ('wire crosses label',covered)
+        assert not covered, ('wire crosses label',self.page,covered)
         for _, a, b in self.segments:
             self.stroke([a,b],WIRE,.52)
         for pos in dots:
             self.ring(pos,.32,True,WIRE)
+        self.d.restoreState()
         self.d.showPage()
+        self.pins.clear()
+        self.segments.clear()
+        self.tags.clear()
+        self.text_bounds.clear()
+        self.port_refs.clear()
+
+    def finish(self):
+        numbered = {(ref,pin) for ref,part in self.parts.items() for pin in part['pins']}
+        assert self.drawn_pins.keys() == numbered, (sorted(numbered-self.drawn_pins.keys()),sorted(self.drawn_pins.keys()-numbered))
+        actual = {net:tuple(sorted(pages)) for net,pages in self.net_pages.items() if net!='GND' and len(pages)>1}
+        assert actual == PORT_PAGES, ('intersheet nets',actual)
         self.d.save()
-        print(f'{len(self.parts)} components, {len(self.pins)} pins and {len(by_net)} nets verified.')
+        print(f'{self.page} sheets, {len(self.parts)} components, {len(self.drawn_pins)} pins and {len(actual)} intersheet nets checked.')
 
 
 def bypass(s, ref, x, y, bottom, supply):
@@ -405,11 +469,8 @@ def power_unit(s, ref, positive, negative, decoupling, x, y, supply, caption=Non
     s.cap(decoupling,(x+15,y+2),(x+15,y+15))
 
 
-def draw_power(s):
+def draw_input(s):
     W, T, G = s.line, s.tail, s.ground
-    s.section(9,24,'ZASILANIE WEJŚCIOWE')
-    s.section(129,24,'PRZETWORNICA BOOST I ODŁĄCZENIE LED')
-    s.section(346,24,'MODUŁ LED')
     j = s.chip('J1',8,26,10,[],[(1,'+'),(2,'−'),(3,'PWM')],8,' ')
     s.text((13,56),'J1',6.8,True,'center')
     g3,d3,s3=s.fet('Q3',49,36.2,'right')
@@ -417,10 +478,11 @@ def draw_power(s):
     W('VBAT',j['1'],s3)
     s.label('VBAT',(29,34),'top')
     T('GND',j['2'],(24,42),(24,46))
-    T('PWM_WIRE',j['3'],(22,50),(22,67),(23.5,67))
+    s.port_wire('PWM_WIRE',j['3'],(22,50),(22,61),(8,61),(8,67))
     W('IDEAL_C',d3,d4)
     s.label('IDEAL_C',(63,34),'top')
     W('VIN',s4,(130,34))
+    s.port_wire('VIN',(130,34),(136,34))
     for ref,x,bottom in [('D5',29,61),('C70',38,72),('C71',61,61),('C74',89,61),('C75',104,61),('C76',123,61)]:
         if ref=='D5':
             s.pair(ref,(x,34),(x,bottom),'tvs',label='28 V')
@@ -458,13 +520,18 @@ def draw_power(s):
     s.cap('C73',(115,84),(115,97))
     G((115,97))
     s.text((55,105),'RTN U8: izolowane pole',6.1,color=NOTE)
+    s.text((9,109),'Q3/Q4: S 1–3 / G 4 / pole D',6.0,color=NOTE)
+    s.text((68,109),'C70, C71: 100 V',6.0,color=NOTE)
 
+
+def draw_boost(s):
+    W, T, G = s.line, s.tail, s.ground
     s.pair('L1',(130,34),(151,34),'l')
     W('SW_BOOST',(151,34),(180,34))
     s.diode('D4',(180,34),(197,34))
     W('BOOST_OUT',(197,34),(253,34))
-    s.label('VIN',(130,34),'top')
-    s.label('BOOST_OUT',(221,34),'top')
+    s.port('VIN',(130,34),'left')
+    s.port_wire('BOOST_OUT',(221,34),(221,27))
     s.label('SW_BOOST',(166.2,34),'top')
     for ref,x,b in [('C48',203,58),('C49',219,58),('C50',236,72)]:
         s.cap(ref,(x,34),(x,b),side='left' if ref=='C50' else 'right')
@@ -472,7 +539,7 @@ def draw_power(s):
     g,d,src=s.fet('Q1',164,59)
     W('SW_BOOST',(166.2,34),d)
     s.res('R49',(137,59),g)
-    s.label('GATE',(137,59),'left')
+    s.port('GATE',(137,59),'left')
     W('Q1_G',g,(158.5,72))
     s.res('R50',(158.5,72),(158.5,87),side='left')
     W('SW_RETURN',src,(166.2,87),(158.5,87))
@@ -481,13 +548,14 @@ def draw_power(s):
     W('SW_RETURN',(166.2,80),(179,80))
     s.res('R48',(179,80),(194,80))
     W('IS',(194,80),(203,80))
-    s.label('IS',(203,80))
+    s.port('IS',(206,80))
+    W('IS',(203,80),(206,80))
     s.cap('C46',(199,80),(199,96))
     G((199,96))
     s.res('R45',(249,34),(249,62),side='left')
     s.res('R46',(249,62),(249,80),side='left')
     G((249,80))
-    T('BOOST_OV',(249,62),(256,62))
+    s.port_wire('BOOST_OV',(249,62),(256,62))
     s.res('R51',(253,34),(274,34))
     g,d,src=s.fet('Q2',287,36.2,'right','P')
     W('LED_SENSE_N',(274,34),src)
@@ -495,7 +563,7 @@ def draw_power(s):
     s.res('R54',g,(287,53),side='left')
     # R54 is gate-to-source; the lower pin routes back to the source line.
     W('LED_SENSE_N',(287,53),(274,53))
-    T('PDRV',g,(295,41.7),(295,55),side='left')
+    s.port_wire('PDRV',g,(299,41.7),(299,52),(302,52))
     W('BOOST_OUT',(253,34),(253,87),(257,87))
     s.res('R52',(257,87),(268,87))
     W('LED_SENSE_N',(274,53),(274,70),(283,70),(283,79))
@@ -503,62 +571,33 @@ def draw_power(s):
     W('CSP',(268,87),(268,102))
     W('CSN',(283,94),(283,102))
     s.cap('C47',(268,102),(283,102))
-    s.label('CSP',(268,87))
-    s.label('CSN',(283,94))
+    s.port_wire('CSP',(268,94),(261,94),side='left')
+    s.port_wire('CSN',(283,94),(291,94))
+    s.port_wire('LED_A',d,(305,34))
     s.text((211,93),'R47, R51: pomiar Kelvina',6.2,color=NOTE)
-
-    for j,x in [('J2',319),('J3',337)]:
-        s.text((x,30),j,7,True,'center')
-        for pin,yy in enumerate((34,40,46,52),1):
-            s.pin(j,pin,(x,yy))
-            s.ring((x,yy),.62,False)
-            s.text((x,yy-1.35),pin,5.55,False,'center')
-    W('LED_A',d,(337,34),(389,34))
-    for net,yy in [('LED_K',40),('TS',46),('TS_RET',52)]:
-        W(net,(319,yy),(337,yy))
-    for name, yy in [('LED_A',34),('LED_K',40),('TS',46),('TS_RET',52)]:
-        s.text((328, yy - 1.35), name, 5.6, False, 'center', WIRE)
-    W('LED_K',(319,40),(299,40),(299,60))
-    G((299,60),'LED_K')
-    T('TS',(319,46),(303,46),(303,66),side='left')
-    W('TS_RET',(319,52),(304.9,52),(304.9,73))
-    G((304.9,73),'TS_RET')
-    for i in range(1,9):
-        s.pair('LED'+str(i),(389,34+8.2*(i-1)),(389,34+8.2*i),'led',('A','K'),'',side='right')
-    W('LED_K',(337,40),(383,40),(383,28),(406,28),(406,99.6),(389,99.6))
-    W('TS',(337,46),(365,46),(365,66))
-    s.pair('NTC1',(365,66),(365,79),'ntc',label='100 kΩ')
-    W('TS_RET',(337,52),(356,52),(356,83),(365,83),(365,79))
-    s.text((346,92),'Cree XP-G4, 8 × HME3',6.2,True)
-    s.text((346,95),'0,907 A w impulsie',6.0,color=NOTE)
-    s.text((346,98),'Pola TH izolowane',6.0,color=NOTE)
-    s.text((346,101),'Emitery na okręgu',6.0,color=NOTE)
-    s.text((300,84),'Q2: G 1 / S 2 / D 3',6.0,color=NOTE)
+    s.text((287,81),'Q2: G 1 / S 2 / D 3',6.0,color=NOTE)
     s.text((211,101),'Q1: S 1–3 / G 4 / D 5–8 + EP',6.0,color=NOTE)
-    s.text((9,109),'Q3/Q4: S 1–3 / G 4 / pole D',6.0,color=NOTE)
-    s.text((68,109),'C70, C71: 100 V',6.0,color=NOTE)
 
 
 def draw_controller(s):
     W, T, G = s.line, s.tail, s.ground
-    s.section(168,111,'STEROWNIK LED')
     u=s.chip('U1',169,118,58,
              [(1,'VIN'),(2,'VREF'),(5,'DM'),(6,'RT'),(11,'RAMP'),(8,'IMON'),(9,'IADJ'),(7,'COMP'),(10,'DIM'),(4,'SS'),(3,'FLT')],
              [(20,'VCC'),(19,'GATE'),(18,'IS'),(16,'SLOPE'),(15,'OV'),(14,'CSP'),(13,'CSN'),(12,'PDRV'),(17,'GND'),('EP','PAD')],
              5.4,'U1  TPS92692-Q1')
     y=u['1'][1]
     s.res('R40',(148,y),u['1'],compact=True)
-    s.label('VIN',(148,y),'left')
+    s.port('VIN',(148,y),'left')
     W('VIN_IC',u['1'],(166.9,117),(158,117),(158,112))
     s.cap('C40',(158,112),(149,112),compact=True)
     W('GND',(149,112),(149,115))
     G((149,115))
-    for n,net in [('2','VREF5'),('9','IADJ'),('4','SS'),('3','RESTART_OK')]:
+    for n,net in [('2','VREF5'),('9','IADJ'),('10','DIM'),('4','SS'),('3','RESTART_OK')]:
         pp=u[n]
-        T(net,pp,(155 if n in ('4','3') else pp[0]-4,pp[1]),side='left')
-    W('GND',u['5'],(163,u['5'][1]),(163,u['5'][1]+2))
-    G((163,u['5'][1]+2))
-    for n,ref,net,x in [('6','R41','RT_SET',149),('11','R42','RAMP_SET',149),('8','C45','IMON',149)]:
+        s.port_wire(net,pp,(150,pp[1]),side='left')
+    W('GND',u['5'],(165,u['5'][1]),(165,u['5'][1]+1))
+    G((165,u['5'][1]+1))
+    for n,ref,x in [('6','R41',144),('11','R42',149),('8','C45',149)]:
         yy=u[n][1]
         (s.cap if ref=='C45' else s.res)(ref,u[n],(x,yy),compact=True)
         W('GND',(x,yy),(x,yy+2))
@@ -573,11 +612,11 @@ def draw_controller(s):
     G((175,216))
     for n,net in [('20','VCC7V5'),('19','GATE'),('18','IS'),('15','BOOST_OV'),('14','CSP'),('13','CSN'),('12','PDRV')]:
         pp=u[n]
-        T(net,pp,(pp[0]+3,pp[1]))
+        s.port_wire(net,pp,(pp[0]+6,pp[1]))
     yy=u['16'][1]
-    s.res('R43',u['16'],(251,yy),compact=True)
-    W('GND',(251,yy),(251,yy+2))
-    G((251,yy+2))
+    s.res('R43',u['16'],(276,yy),compact=True)
+    W('GND',(276,yy),(276,yy+2))
+    G((276,yy+2))
     for n in ['17','EP']:
         pp=u[n]
         W('GND',pp,(237,pp[1]))
@@ -585,18 +624,16 @@ def draw_controller(s):
     G((237,181))
     bypass(s,'C41',190,193,210,'VREF5')
     bypass(s,'C42',214,193,210,'VCC7V5')
-    return u['10']
 
 
-def draw_pwm(s, dim):
+def draw_pwm(s):
     W, T, G = s.line, s.tail, s.ground
-    s.section(9,117,'ODBIORNIK PWM')
     s.diode('D1',(13,127),(26,127))
-    s.label('VREF5',(13,127),'left')
+    s.port('VREF5',(13,127),'left')
     s.res('R1',(26,127),(45,127))
     W('PWM_WIRE',(45,127),(45,133),(16,133),(16,145))
     W('PWM_WIRE',(9,145),(21,145))
-    T('PWM_WIRE',(9,145),(9,153))
+    s.port_wire('PWM_WIRE',(9,145),(9,153))
     s.res('R2',(21,145),(34,145))
     W('PWM_CLAMP',(34,145),(43,145))
     s.res('R5',(43,145),(57,145))
@@ -623,10 +660,11 @@ def draw_pwm(s, dim):
     s.res('R9',(103,131),(103,147),side='left')
     s.label('VREF5',(103,131),'top')
     power_unit(s,'U7',5,2,'C14',10,165,'VCC7V5')
+    s.port_wire('VCC7V5',(25,167),(33,167))
     u=s.chip('U2',117,142,16,[(3,'A'),(6,'C'),(1,'B'),(2,'GND')],
              [(4,'Y'),(5,'VCC')],5,'U2  AND')
     W('PWM_LOGIC',(112,147),u['3'])
-    T('FAULT_OK',u['6'],(108,152),side='left')
+    s.port_wire('FAULT_OK',u['6'],(108,152),(108,156),(100,156),side='left')
     for pin in ['1','2']:
         pp=u[pin]
         W('GND',pp,(112,pp[1]))
@@ -634,21 +672,20 @@ def draw_pwm(s, dim):
     G((112,167))
     y=u['4'][1]
     s.res('R3',u['4'],(148,y))
-    W('DIM',(148,y),(148,dim[1]),dim)
+    s.port_wire('DIM',(148,y),(151,y))
     vp=u['5']
     W('VREF5',vp,(139,152),(139,165))
     s.label('VREF5',(139,165))
     s.cap('C2',(139,165),(139,180))
     G((139,180))
-    s.text((33,170),'D1/D2: A 1 / K 3 / NC 2',6.0,color=NOTE)
-    s.text((40,175),'PWM domyślnie 1 kHz',6.0,color=NOTE)
+    s.text((39,175),'D1/D2: A 1 / K 3 / NC 2',6.0,color=NOTE)
+    s.text((33,181),'PWM domyślnie 1 kHz',6.0,color=NOTE)
 
 
 def draw_retry(s):
     W, T, G = s.line, s.tail, s.ground
-    s.section(264,111,'POWRÓT PO PRZERWIE SZEREGU')
     s.res('R60',(256,150),(269,150))
-    s.label('BOOST_OUT',(256,150),'left')
+    s.port('BOOST_OUT',(256,150),'left')
     s.res('R66',(259,154),(259,172),side='left')
     W('BOOST_OUT',(256,150),(256,154),(259,154))
     G((259,172))
@@ -658,7 +695,7 @@ def draw_retry(s):
     s.cap('C60',(282,150),(282,173))
     G((282,173))
     s.res('R62',(273,129),(287,129))
-    s.label('VREF5',(273,129),'left')
+    s.port('VREF5',(273,129),'left')
     W('RETRY_REF',(287,129),(297,129),(297,142),(305,142))
     s.res('R64',(290,129),(290,145),side='left')
     G((290,145))
@@ -667,10 +704,11 @@ def draw_retry(s):
     plus,minus,out=s.triangle('U5','',307.1,144,1,3,4,True)
     assert plus == (305.0,142) and minus == (305.0,146)
     power_unit(s,'U5',5,2,'C61',293,168,'VCC7V5')
+    s.port_wire('VCC7V5',(308,170),(314,170),(314,173))
     W('RESTART_OK',out,(327,144),(327,119),(321,119))
     s.res('R65',(334,126),(334,144))
     s.label('VREF5',(334,126),'top')
-    s.label('RESTART_OK',(327,134),'left')
+    s.port_wire('RESTART_OK',(327,125),(321,125),side='left')
     u=s.chip('U6',345,138,15,[(2,'A'),(1,'NC'),(3,'GND')],[(4,'Y'),(5,'VCC')],5,'U6  INV')
     W('RESTART_OK',(327,144),(339,144),(339,143),u['2'])
     W('GND',u['3'],(339,153),(339,161))
@@ -687,18 +725,17 @@ def draw_retry(s):
     s.res('R67',(400,135),(400,151),side='left')
     W('SS_SINK',(399,151),(400,151))
     W('SS',(400,135),(407,135),(407,153))
-    s.label('SS',(400,135),'top')
+    s.port_wire('SS',(400,135),(400,127),side='left')
     s.cap('C63',(407,153),(407,176),side='left')
     G((407,176))
 
 
 def draw_thermal(s):
     W, T, G = s.line, s.tail, s.ground
-    s.section(9,190,'POMIAR TEMPERATURY I OGRANICZENIE PRĄDU')
     s.res('R10',(17,195),(17,203),side='left')
-    s.label('VREF5',(17,195),'top')
+    s.port_wire('VREF5',(17,195),(17,184))
     W('TS',(17,203),(37,203))
-    s.label('TS',(30,203),'top')
+    s.port_wire('TS',(27,203),(27,193),(36,193))
     s.cap('C8',(26,203),(26,221))
     G((26,221))
     p,n,o=s.triangle('U3','A',39.1,205,3,2,1)
@@ -721,8 +758,8 @@ def draw_thermal(s):
     s.diode('D3',(150,207),(136,207))
     s.res('R18',(150,184),(150,207),side='left')
     s.label('VREF5',(150,184),'top')
-    W('IADJ',(150,207),(150,226),(140,226))
-    s.label('IADJ',(140,226),'left')
+    W('IADJ',(150,207),(150,226))
+    s.port_wire('IADJ',(150,226),(140,226),side='left')
     s.res('R19',(150,226),(150,246),side='left')
     G((150,246))
     W('IADJ',(150,226),(164,226))
@@ -731,6 +768,7 @@ def draw_thermal(s):
     s.label('TS_BUF',(57,215),'right')
     power_unit(s,'U3',8,4,'C5',10,253,'VREF5','U3 P')
     power_unit(s,'U4',3,12,'C13',92,253,'VCC7V5','U4 P')
+    s.port_wire('VCC7V5',(107,255),(118,255),(118,258))
     s.text((38,248),'NTC  ·  ograniczanie ok. 70°C',6.2,color=NOTE)
     s.text((38,252),'Wyłączenie 83,5°C / powrót 74,6°C',6.2,color=NOTE)
 
@@ -766,8 +804,8 @@ def draw_thermal(s):
     W('FAULT_OK',(250,254),(257,254))
     s.cap('C3',(257,254),(257,265),side='right')
     G((257,265))
-    W('FAULT_OK',(187,269),(408,269))
-    s.label('FAULT_OK',(224,269),'top')
+    W('FAULT_OK',(187,269),(260,269))
+    s.port_wire('FAULT_OK',(260,269),(262,269))
 
 
 def draw_monitor(s, x, high):
@@ -775,25 +813,32 @@ def draw_monitor(s, x, high):
     a,b,f,top,bottom=('R26','R27','R30','R28','R29') if high else ('R31','R32','R33','R34','R35')
     sense,ref=('OV_SENSE','OV_REF') if high else ('UV_SENSE','UV_REF')
     cc,cr=('C9','C10') if high else ('C11','C12')
-    s.section(x+1,195,'NADNAPIĘCIE VIN' if high else 'PODNAPIĘCIE VIN')
+    s.section(x+1,187,'NADNAPIĘCIE VIN' if high else 'PODNAPIĘCIE VIN')
     s.res(a,(x+3,204),(x+18,204))
-    s.label('VIN',(x+3,204),'top')
+    if high:
+        s.port_wire('VIN',(x+3,204),(x+3,193),(x+9,193))
+    else:
+        s.label('VIN',(x+3,204),'top')
     s.res(b,(x+18,204),(x+33,204))
     W('GND',(x+33,204),(x+33,207))
     G((x+33,207))
     s.res(top,(x+3,224),(x+18,224))
-    s.label('VREF5',(x+3,224),'top')
+    if high:
+        s.port_wire('VREF5',(x+3,224),(x+3,217),(x+3,215),side='left')
+    else:
+        s.label('VREF5',(x+3,224),'top')
     s.res(bottom,(x+18,224),(x+33,224))
     W('GND',(x+33,224),(x+33,227))
     G((x+33,227))
     p,n,o=s.triangle('U4','C' if high else 'D',x+53.1,245,9 if high else 11,8 if high else 10,14 if high else 13,True)
     r,sense_pin=(p,n) if high else (n,p)
     W(sense,(x+18,204),(x+18,214),(x+45,214),(x+45,sense_pin[1]),sense_pin)
-    s.cap(cc,(x+26,214),(x+26,220))
-    G((x+26,220))
+    s.cap(cc,(x+38,214),(x+38,220))
+    G((x+38,220))
     W(ref,(x+18,224),(x+18,r[1]),r)
-    s.cap(cr,(x+24,r[1]),(x+24,r[1]+11),side='left')
-    G((x+24,r[1]+11))
+    cap_x = x+24 if high else x+33
+    s.cap(cr,(cap_x,r[1]),(cap_x,r[1]+8),side='left')
+    G((cap_x,r[1]+8))
     fb_net,fb_x,fb_y=(ref,x+38,r[1]) if high else (sense,x+45,sense_pin[1])
     W(fb_net,(fb_x,fb_y),(fb_x,260))
     s.res(f,(x+7,260),(fb_x,260))
@@ -801,32 +846,110 @@ def draw_monitor(s, x, high):
     W('FAULT_OK',o,(x+69,245),(x+69,269))
 
 
-def frame(s):
-    s.rectangle(5,5,410,287,LIGHT)
-    s.text((9,13),'HIGHBEAM  /  A1',13,True)
-    s.text((54,13),'Schemat elektryczny lampy LED',10.0)
-    s.text((411,13),'WERSJA ROBOCZA  ·  29.11.2026',7.3,True,'right',NOTE)
-    s.stroke([(5,17),(415,17)],LIGHT,.55)
-    s.stroke([(5,274),(415,274)],LIGHT,.55)
-    s.text((9,279),'U1 TPS92692QPWPRQ1  ·  U2 SN74LVC1G97QDBVRQ1  ·  U3 TLV9002QDRQ1  ·  U4 TLV1704QPWRQ1  ·  U5 TLV1701QDBVRQ1',6.0)
-    s.text((9,283),'U6 SN74LVC1G14DBVRQ1  ·  U7 TL331BQDBVRQ1  ·  U8 LM74800QDRRRQ1  ·  L1 XAL1080-223MED  ·  D1/D2 BAS116-Q  ·  D3 BAT54,215  ·  D4 STPS5L60S  ·  D5 TPSMC28CA-EVR',6.0)
-    s.text((9,287),'Q1 CSD18543Q3A  ·  Q2 DMPH6250SQ-7  ·  Q3/Q4 SQJ402EP-T1_GE3  ·  Q5 BSS138AK-Q  ·  C48/C74 EEH-ZT1J470P  ·  C49/C50/C75/C76 CGA6N3X7R2A225K230AE',6.0)
-    s.text((9,290.5),'LED1–LED8 XPGEWT-01-0000-00000HME3  ·  NTC1 NCU18WF104F6SRB  ·  Numery J1–J3 wg schematu, typy złączy do doboru.',6.0)
-    s.stroke([(363,274),(363,292)],LIGHT,.55)
-    s.text((410,282),'A3  /  ARKUSZ 1 Z 1',8.0,True,'right')
-    s.text((410,288),'do odtworzenia w Fusion',6.6,False,'right',NOTE)
+def draw_vin_monitor(s):
+    draw_monitor(s,264,True)
+    draw_monitor(s,339,False)
+    s.line('FAULT_OK',(271,269),(408,269))
+    s.port_wire('FAULT_OK',(337,269),(337,274),(337,278))
+
+
+def draw_led(s):
+    W, G = s.line, s.ground
+    pins = [('LED_A',37),('LED_K',51),('TS',65),('TS_RET',79)]
+    for ref,x in [('J2',39),('J3',62)]:
+        s.text((x,30),ref,7.6,True,'center')
+        for index,(_,y) in enumerate(pins,1):
+            s.pin(ref,index,(x,y))
+            s.ring((x,y),.65,False)
+            s.text((x,y-1.6),index,5.8,False,'center')
+    for net,y in pins:
+        W(net,(39,y),(62,y))
+        s.text((50.5,y-1.6),net,5.8,False,'center',WIRE)
+    s.port_wire('LED_A',(39,37),(30,37),side='left')
+    s.port_wire('TS',(39,65),(30,65),side='left')
+    W('LED_K',(39,51),(30,51),(30,56))
+    G((30,56),'LED_K')
+    W('TS_RET',(39,79),(30,79),(30,84))
+    G((30,84),'TS_RET')
+    s.text((10,90),'LED_K → masa mocy',6.2,color=NOTE)
+    s.text((10,95),'TS_RET → masa analogowa',6.2,color=NOTE)
+    W('LED_A',(62,37),(75,37))
+    for i in range(1,9):
+        s.pair(f'LED{i}',(75+10*(i-1),37),(75+10*i,37),'led',('A','K'),'')
+    W('LED_K',(155,37),(161,37),(161,51),(62,51))
+    W('TS',(62,65),(98,65),(98,70))
+    s.pair('NTC1',(98,70),(98,78),'ntc',label='100 kΩ')
+    W('TS_RET',(98,78),(98,87),(75,87),(75,79),(62,79))
+    s.text((119,69),'Cree XP-G4 · 8 szt. · 0,907 A',7.1,True)
+    s.text((119,76),'Pola TH izolowane',6.2,color=NOTE)
+    s.text((119,82),'Emitery rozmieszczone na okręgu',6.2,color=NOTE)
+
+
+def start_page(s, title, summary, placement, notes):
+    s.page += 1
+    s.placement = placement
+    s.d.bookmarkPage(f'arkusz-{s.page}')
+    s.d.addOutlineEntry(f'{s.page:02d}  {title}',f'arkusz-{s.page}')
+    s.rectangle(7,7,406,283,LIGHT)
+    s.text((13,16),'HIGHBEAM A1',10,True,color=WIRE)
+    s.text((13,29),title,19,True)
+    s.text((406,16),f'ARKUSZ {s.page:02d} / 08  ·  A3',9,True,'right',NOTE)
+    s.text((406,29),summary,8.5,False,'right',NOTE)
+    s.stroke([(7,34),(413,34)],LIGHT,.6)
+    s.stroke([(7,262),(413,262)],LIGHT,.6)
+    for index,note in enumerate(notes):
+        s.text((13,269+index*4.6),note,8.3,color=NOTE)
+    s.text((406,269),'SCHEMAT REFERENCYJNY',8.5,True,'right',NOTE)
+    s.text((406,274),'HighBeam A1  ·  29.11.2026',8.3,False,'right',NOTE)
+    s.text((13,285),'Dopasuj nazwy portów. Numery pod portem wskazują pozostałe arkusze tej sieci.',8.0,color=NOTE)
+    s.text((406,285),'Wersja robocza do Fusion',8.3,False,'right',NOTE)
+    s.text_bounds.clear()
+    x,y,k = placement
+    s.d.saveState()
+    s.d.translate(x*MM,(297-y-297*k)*MM)
+    s.d.scale(k,k)
 
 
 def main():
     s=Schematic(Path(sys.argv[1]))
-    frame(s)
-    draw_power(s)
-    dim=draw_controller(s)
-    draw_pwm(s,dim)
-    draw_retry(s)
-    draw_thermal(s)
-    draw_monitor(s,264,True)
-    draw_monitor(s,339,False)
+    pages = [
+        ('Wejście 12 V i zabezpieczenia','J1 · TVS · odcięcie zasilania',(22,-21,2.4),draw_input,(
+            'U8 LM74800QDRRRQ1  ·  Q3/Q4 SQJ402EP-T1_GE3  ·  D5 TPSMC28CA-EVR',
+            'C74 EEH-ZT1J470P  ·  C75/C76 CGA6N3X7R2A225K230AE  ·  J1: numeracja funkcjonalna.',
+        )),
+        ('Przetwornica boost i wyjście LED','Klucz · prostownik · odłączenie LED',(-181,39,1.79),draw_boost,(
+            'L1 XAL1080-223MED  ·  D4 STPS5L60S  ·  Q1 CSD18543Q3A  ·  Q2 DMPH6250SQ-7',
+            'C48 EEH-ZT1J470P  ·  C49/C50 CGA6N3X7R2A225K230AE  ·  C47 DNP przy pierwszej obsadzie.',
+        )),
+        ('Sterownik TPS92692-Q1','Piny · kompensacja · nastawy',(-177,-159,1.86),draw_controller,(
+            'U1 TPS92692QPWPRQ1  ·  PowerPAD połącz z GND. Odsprzęganie C40/C41/C42 umieść przy U1.',
+            'Prąd nominalny około 0,91 A  ·  Częstotliwość przełączania około 390 kHz.',
+        )),
+        ('Odbiornik PWM','Podciąganie · komparator · bramka DIM',(35,-194,2.25),draw_pwm,(
+            'U7 TL331BQDBVRQ1  ·  U2 SN74LVC1G97QDBVRQ1  ·  D1/D2 BAS116-Q',
+            'Przerwa PWM żąda pełnej jasności. Sygnał FAULT_OK zachowuje priorytet wyłączenia.',
+        )),
+        ('Ochrona termiczna','NTC · ograniczenie IADJ · wyłączenie',(12,-168,1.42),draw_thermal,(
+            'U3 TLV9002QDRQ1  ·  U4 TLV1704QPWRQ1  ·  D3 BAT54,215',
+            'Pozostałe kanały U4 są na ark. 6. Czujnik NTC i jego powrót są na ark. 8.',
+        )),
+        ('Nadzór napięcia VIN','Progi nadnapięcia i podnapięcia',(-541,-359,2.17),draw_vin_monitor,(
+            'U4 TLV1704QPWRQ1  ·  Zasilanie obudowy U4 i podciąganie FAULT_OK są na ark. 5.',
+            'Oba komparatory monitorują VIN po stronie wyjściowej odcięcia z ark. 1.',
+        )),
+        ('Powrót po przerwie szeregu LED','Rozładowanie COUT · blokada SS',(-451,-164,2.03),draw_retry,(
+            'U5 TLV1701QDBVRQ1  ·  U6 SN74LVC1G14DBVRQ1  ·  Q5 BSS138AK-Q',
+            'Próg zwolnienia około 18,3 V nominalnie. Prąd przy ponownym dołączeniu LED wymaga weryfikacji.',
+        )),
+        ('Moduł LED i czujnik NTC','Wiązka J2–J3 · osiem emiterów',(24,16,2.25),draw_led,(
+            'LED1–LED8 XPGEWT-01-0000-00000HME3  ·  NTC1 NCU18WF104F6SRB',
+            'J2 po stronie drivera, J3 po stronie modułu. Numery styków są funkcjonalne.',
+        )),
+    ]
+    for title,summary,placement,draw,notes in pages:
+        start_page(s,title,summary,placement,notes)
+        draw(s)
+        s.finish_page()
     s.finish()
 
 
