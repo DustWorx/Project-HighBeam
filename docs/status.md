@@ -1,24 +1,26 @@
 # Status projektu HighBeam
 
-Aktualizacja: 2026-11-29. Właściciel podejmuje decyzje projektowe; projektant przygotowuje warianty, obliczenia i realizację. Publikowanie postępów w Git jest już autoryzowane.
+Aktualizacja: 2026-12-23. Właściciel podejmuje decyzje projektowe; projektant przygotowuje warianty, obliczenia i realizację. Publikowanie postępów w Git jest autoryzowane.
 
-[Plan opracowania lampy](plan-opracowania.md) opisuje pełny proces, podział odpowiedzialności i warunki zakończenia etapów.
+[Plan opracowania lampy](plan-opracowania.md) opisuje pełny proces i podział odpowiedzialności. [Przekazanie A1 z 23 grudnia](handoff-a1-2026-12-23.md) opisuje pakiety, źródła ustaleń, zakres aktualizacji dokumentacji i dalszą pracę.
 
 ## Bieżący etap
 
-**A1: roboczy schemat elektryczny na ośmiu arkuszach A3.** Obwody lokalne są narysowane przewodami. Przejścia między arkuszami oznaczono portami z nazwą sieci i numerami arkuszy. Weryfikacja krytycznych stanów przejściowych pozostaje otwarta.
+**A1: przygotowana iteracja prototypowa sterownika PCB w KiCad 10; pliki wykonawcze dostępne. Weryfikacja sprzętowa, dopasowanie mechaniczne i ostateczne zwolnienie do produkcji pozostają otwarte.** Poprzedni eksport z Fusion był osobną, większą wersją płytki. Nie należy mieszać jego CAM, wierceń ani BOM z aktualnym wydaniem KiCad.
 
 | Etap | Stan | Dowód / warunek zakończenia |
 | --- | --- | --- |
-| Wymagania funkcjonalne i interfejs | Zapisane; pozostały parametry szczegółowe | [Wymagania](wymagania.md) |
-| A0: architektura i punkt pracy | Przyjęta podstawa prac | [Opis A0](elektronika-a0.md), powtarzalne obliczenia prądu i mocy |
-| A1: PWM i ochrona lokalna | W opracowaniu | [Odbiornik z komparatorem](odbiornik-pwm-a1.md), [kandydat toru termicznego](termika-a1.md), [przegląd A1](sterowanie-a1.md) |
-| A1: stopień mocy | W opracowaniu | [Punkt pracy, COUT i OVP](stopien-mocy-a1.md), [kandydat dławika 22 µH](pwm-i-dlawik-a1.md#dławik-i-limit-prądu), [kompensacja i przerwa LED](kompensacja-i-przerwa-led-a1.md) |
-| Zamknięcie pełnego schematu elektrycznego | Kandydat A1 do przeglądu | [Ochrona zasilania, sieci stopnia mocy i punkty walidacji](zasilanie-i-schemat-a1.md) |
-| Schemat referencyjny PDF i odtworzenie w Fusion Electronics | Osiem arkuszy A3 z portami międzyarkuszowymi | Właściciel odtwarza układ w Fusion. Sprawdzamy zgodność połączeń, elementy, footprints i ERC przed PCB. |
-| PCB i pakiet produkcyjny | Nie rozpoczęto | Uzgodnione chłodzenie, obrys, mocowania i połączenia; DRC oraz przegląd produkcyjny |
-| Prototyp i pomiary | Nie rozpoczęto | Uruchomienie z ograniczeniem prądu, PWM, termika, awarie i pomiary zakłóceń |
+| Wymagania funkcjonalne i interfejs | Uzgodnione w dużej części | [Wymagania](wymagania.md); szczegóły potwierdzimy na prototypie. |
+| A0: architektura i punkt pracy | Historyczna podstawa A1 | [Opis A0](elektronika-a0.md) |
+| A1: PWM, ochrona i stopień mocy | Zrealizowane w projekcie CAD; weryfikacja dynamiczna i sprzętowa otwarta | Robocze analizy: [PWM](odbiornik-pwm-a1.md), [termika](termika-a1.md), [stopień mocy](stopien-mocy-a1.md). |
+| Schemat i PCB | Gotowy kandydat KiCad 10 (14 arkuszy) | Raportowany wynik ERC/DRC: 0 naruszeń, 0 otwartych połączeń, 0 rozbieżności ze schematem. |
+| Pakiet produkcyjny prototypu | Wydano oddzielny Gerber i projekt KiCad z BOM | Pliki: HighBeam_A1_KiCad.zip, HighBeam_A1_Gerber.zip. Dobór wersji obsady, technologia i montaż wymagają przeglądu przed zamówieniem. |
+| Mechanika i modele 3D | Eksport STEP z 172 elementami; część modeli uproszczona | Do dopracowania model J1 i dostęp do H1, weryfikacja obudowy, chłodzenia oraz montażu. |
+| Prototyp i pomiary | Niepotwierdzone wykonanie / pomiary | Pierwsze uruchomienie z ograniczeniem prądu, PWM, termika, awarie i pomiary zakłóceń. |
+| Wersja końcowa | Niezwolniona | Potwierdzone próby, spójne pliki i karta ECU. |
 
+Parametry aktualnej płytki sterownika: **107,1 × 56,0 mm, 4 warstwy FR-4, 1,2 mm, 4 narożne otwory Ø4,5 mm NPTH**. J1: TE DEUTSCH DT13-4P; J2: JST S4B-PH-K-S (LF)(SN). D9 i R93 na spodzie. Na górze napis HIGHBEAM i logo DustWorx, na spodzie brak napisów. Wydanie zawiera obsadę startową HS1 oraz alternatywną parę R100/R76 dla konfiguracji około 20 W. Nie są to jeszcze potwierdzone parametry pracy rzeczywistej.
+ 
 ## Decyzje właściciela
 
 | Data | Decyzja | Skutek |
@@ -31,25 +33,23 @@ Aktualizacja: 2026-11-29. Właściciel podejmuje decyzje projektowe; projektant 
 | 2026-11-28 | Przerwa szeregu LED: kontrolowany automatyczny powrót | [REQ-017](wymagania.md). [Projekt blokady rozruchu podczas rozładowania COUT](powrot-po-przerwie-led-a1.md). |
 | 2026-11-28 | Przekazanie schematu w PDF. Odtworzenie w Fusion przez właściciela | [REQ-012](wymagania.md). PDF zawiera oznaczenia, sieci, wartości i numery pinów. |
 | 2026-11-29 | Nastawy termiczne prototypu: ograniczanie około 70°C, wyłączenie 83,5°C, powrót 74,6°C | Temperatury nominalne na czujniku NTC. [Model tolerancji i pomiary](termika-a1.md). |
+| 2026-12-23 | Kompaktowy projekt PCB w KiCad, złącze wyjściowe JST S4B-PH-K-S (LF)(SN) | Aktualna baza do wykonania prototypu; nie używać starszego eksportu Fusion jako zamiennika. |
+| 2026-12-23 | Na górze HIGHBEAM i znak DustWorx, spód bez napisów; pełna obsada modeli 3D | Ostatni eksport Gerber po zmianie nadruku; wymagane dopracowanie modeli geometrycznych, zwłaszcza J1. |
 
 ## Najbliższy rezultat prac
 
-Zweryfikować schemat A1 przed zwolnieniem do projektu płytki. Obejmuje to:
+1. Zweryfikować model producenta złącza J1 i jego ustawienie względem padów, sprawdzić dostęp do H1 oraz montaż złącza z obudową i wtyczką. Samo dodanie modelu 3D nie powinno zmieniać plików produkcyjnych.
+2. Przed zamówieniem prototypu upewnić się, że używana jest spójna wersja KiCad, Gerber, BOM i obsady HS1; sprawdzić technologię i podgląd producenta, w tym 4 otwory Ø4,5 mm NPTH.
+3. Po montażu: uruchomienie stanowiskowe oraz pomiary prądu, PWM, przerwy LED, rozruchu, ograniczania termicznego i restartu; następnie próby z ECU i mechaniką.
+4. Uzupełnić wyniki, status i dokumentację wraz z faktyczną wersją plików. Po próbach wydać kartę interfejsu ECU.
 
-1. Zweryfikowanie [kandydata odbiornika PWM](odbiornik-pwm-a1.md) pod kątem opóźnienia, odporności wejścia, rozruchu i współpracy z lokalnym `FAULT_OK`.
-2. Weryfikacja zaakceptowanej [charakterystyki termicznej](termika-a1.md) po ocenie różnicy złącze–NTC i pełnej tabeli R/T.
-3. Zweryfikowanie prądu ładowania, SOA Q4 i progu odcięcia VIN, a na wyjściu impulsu z COUT przy zwarciu i zadziałania FLT/SS/PDRV.
-4. Weryfikacja kandydatów dławika, kondensatorów i kompensacji pętli; bilans strat.
+## Nadal otwarte
 
-Po wydaniu kompletnego PDF właściciel odtwarza schemat w Fusion Electronics. Przegląd po odtworzeniu obejmie biblioteki, zgodność połączeń z PDF oraz ERC. Wymiary odłożone przez właściciela nie blokują obecnego etapu elektrycznego.
+- Krytyczne stany przejściowe i rzeczywista rezerwa prądowa/termiczna. Poprzednie obliczenia i modele nie zastępują pomiarów.
+- Próg powrotu po przerwie szeregu LED, szczyt prądu po ponownym dołączeniu i reakcja na krótką przerwę przed wykryciem OVP.
+- Gradient temperatury złącze–NTC i rzeczywiste progi ograniczania oraz wyłączenia.
+- Rzeczywiste warunki napięciowe na zaciskach lampy; 9–16 V pozostaje roboczą obwiednią studium.
+- Obudowa, radiator, montaż, moduł LED oraz końcowe nastawy trzech trybów jasności.
+- Brak potwierdzenia zamówienia i sprawdzonego zmontowanego prototypu.
 
-## Decyzje i dane jeszcze otwarte
-
-- Próg powrotu po przerwie szeregu LED, zachowanie przy krótkiej przerwie przed wykryciem OVP i szczyt prądu po ponownym dołączeniu.
-
-- Pomiar gradientu złącze–NTC i potwierdzenie osiąganych progów.
-- Rzeczywiste warunki napięciowe na zaciskach lampy; 9–16 V pozostaje obwiednią studium.
-- Konstrukcja cieplna i mechaniczna, końcowy podział płytek oraz sposób montażu elementów z polami spodnimi.
-- Nastawy trzech trybów jasności po pomiarach.
-
-Obliczenia DC i próby tolerancji nie zastępują symulacji dynamicznej, ERC/DRC ani pomiarów prototypu. Projekt nie jest zwolniony do zamawiania płytek.
+Aktualizacja dokumentacji została wykonana na podstawie raportów z prac projektowych i metadanych przekazanych paczek. Nie oznacza ponownego wykonania ERC/DRC, niezależnej kontroli plików binarnych ani pomiarów.
