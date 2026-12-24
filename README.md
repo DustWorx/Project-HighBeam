@@ -4,13 +4,15 @@ Projekt wkładu LED do lampy motocykla Beta 300 RR (2015). Zasilanie i sterowani
 
 ## Stan projektu
 
-**Stan 2026-12-23: A1 – prototypowa wersja sterownika PCB w KiCad 10, przygotowany Gerber i BOM.** PCB: 107,1 × 56,0 mm, 4 warstwy FR-4, 1,2 mm, 4 otwory Ø4,5 mm NPTH. Sprawdzenia ERC/DRC według raportów projektowych: 0 naruszeń. Dopasowanie mechaniczne (w szczególności J1/H1) i próby na zmontowanym prototypie pozostają otwarte. Nie jest to zwolnienie do produkcji seryjnej.
+**Wstrzymanie wykonania prototypu (2026-12-24): nie zamawiać PCB z Gerberów z 23 grudnia i nie podłączać zasilania do sterownika wykonanego według tego wydania.** Po sprawdzeniu oryginalnego modelu TE zidentyfikowano błędną numerację pinów J1 i kolizję ze śrubą H1. Właściciel wybrał wariant A (PCB jeszcze nie zamówiono): korekta numeracji i ścieżek J1 przy zachowaniu ustalonego pinoutu wiązki oraz przesunięcie H1 o 16 mm. Poprawione wydanie nie zostało jeszcze potwierdzone. [Bieżący status](docs/status.md).
+
+**Wydanie historyczne 2026-12-23 (wstrzymane): A1 – prototypowa wersja sterownika PCB w KiCad 10, przygotowany Gerber i BOM.** PCB: 107,1 × 56,0 mm, 4 warstwy FR-4, 1,2 mm, 4 otwory Ø4,5 mm NPTH. Sprawdzenia ERC/DRC według raportów projektowych: 0 naruszeń. Dopasowanie mechaniczne (w szczególności J1/H1) i próby na zmontowanym prototypie pozostają otwarte. Nie jest to zwolnienie do produkcji seryjnej.
 
 | Materiał | Zawartość |
 | --- | --- |
 | [Plan opracowania lampy](docs/plan-opracowania.md) | Etapy od wymagań do sprawdzonego prototypu, podział pracy i kryteria zakończenia |
 | [Status i kolejne etapy](docs/status.md) | Faktyczny postęp, decyzje właściciela i najbliższy rezultat prac |
-| [Przekazanie A1 – 23 grudnia](docs/handoff-a1-2026-12-23.md) | Aktualne pakiety, rozróżnienie rewizji, zakres zmian dokumentacji i wskazówki do kontynuacji |
+| [Przekazanie A1 – 23 grudnia](docs/handoff-a1-2026-12-23.md) | Historyczne pakiety, rozróżnienie rewizji, zakres zmian dokumentacji i wskazówki do kontynuacji |
 | [Wymagania](docs/wymagania.md) | Ustalenia właściciela i granice projektu |
 | [Przegląd sterowania A1](docs/sterowanie-a1.md) | Propozycja PWM i zabezpieczeń, wyniki oraz braki do usunięcia przed CAD |
 | [Połączenia sterowania A1](hardware/control-a1.json) | Robocza sieć połączeń bloku, bez stopnia mocy |
@@ -22,4 +24,4 @@ Projekt wkładu LED do lampy motocykla Beta 300 RR (2015). Zasilanie i sterowani
 | [Obliczenia](analysis/calculate.mjs) | Powtarzalne obliczenia Node.js, bez dodatkowych pakietów |
 | [Wyniki obliczeń](analysis/results.json) | Wyniki modelu A0 |
 
-Obliczenia: `node analysis/calculate.mjs`. Powyższe analizy A0 i wczesnego A1 mają charakter historyczny. Bieżący projekt CAD jest wydawany w paczkach HighBeam_A1_KiCad.zip i HighBeam_A1_Gerber.zip; nie są one częścią tej aktualizacji Git. Przed zamówieniem i montażem prototypu sprawdzić zgodność bieżącego pakietu, mechanikę, obsadę i podgląd produkcyjny.
+Obliczenia: `node analysis/calculate.mjs`. Powyższe analizy A0 i wczesnego A1 mają charakter historyczny. Paczki HighBeam_A1_KiCad.zip i HighBeam_A1_Gerber.zip z 23 grudnia są wstrzymane. HighBeam_A1_J1_TE_przeglad_3D.zip z 24 grudnia stanowi wyłącznie materiał przeglądowy 3D, nie pakiet do produkcji. Przed wykonaniem prototypu potrzebne jest potwierdzone nowe wydanie CAD/CAM po korekcie J1 i H1.
