@@ -1,12 +1,14 @@
 # HighBeam A1.1 — wydanie prototypowe sterownika
 
+**Aktualizacja 2026-12-26:** A1.1 jest rewizją historyczną. Zastąpiła ją A1.2 z Amphenol ATM15-3P-BM04, której rekomendację produkcji następnie wycofano. Nie zamawiać żadnej z tych wersji jako zamiennika przebudowywanego sterownika. [Bieżący status](status.md).
+
 Stan zapisany 2026-12-25 na podstawie przekazania prowadzącego projekt z 24 grudnia (16:54 UTC), metadanych plików oraz schematu i rysunku mocowań A1.1. Jest to **wydanie CAD/CAM do prototypowania według raportu prowadzącego**, nie potwierdzenie zamówienia, zmontowanego sprzętu ani zaliczonych prób. Aktualizacja Git dotyczy tylko dokumentacji; nie zmienia plików CAD/CAM.
 
 ## Identyfikacja plików
 
 Nazwy dwóch archiwów nie zmieniły się mimo korekty rewizji. Rozróżnienie po wersji i czasie zapisu jest obowiązkowe.
 
-| Plik | A1.1 – aktualne wydanie z 24 grudnia (UTC) | A1 – wydanie wstrzymane z 23 grudnia (UTC) |
+| Plik | A1.1 – wydanie historyczne z 24 grudnia (UTC) | A1 – wydanie wstrzymane z 23 grudnia (UTC) |
 | --- | --- | --- |
 | HighBeam_A1_KiCad.zip | **v4, 16:53:16** – projekt KiCad, modele 3D i STEP | v3, 22:20:27 |
 | HighBeam_A1_Gerber.zip | **v3, 16:53:11** – pliki produkcyjne sterownika | v2, 22:07:32 |
@@ -14,7 +16,7 @@ Nazwy dwóch archiwów nie zmieniły się mimo korekty rewizji. Rozróżnienie p
 | HighBeam_A1-1_schemat_elektryczny_A2.pdf | 18:27:18 – 14 arkuszy A2, 8–20 W | — |
 | HighBeam_A1_J1_TE_przeglad_3D.zip | 09:21 – materiał przeglądowy sprzed korekty A1.1, **nie do produkcji** | — |
 
-Wersje v3 KiCad i v2 Gerber z 23 grudnia pozostają wstrzymane: błędna numeracja J1 i kolizja H1. Pobierając paczki z projektu HighBeam, nie opierać się wyłącznie na nazwie. Przed zamówieniem potwierdzić, że lokalne kopie odpowiadają A1.1, oraz zachować wersję i datę użytych plików. Nie mieszać ze starszym eksportem Fusion.
+Wersje v3 KiCad i v2 Gerber z 23 grudnia pozostają wstrzymane: błędna numeracja J1 i kolizja H1. Pobierając paczki z projektu HighBeam, nie opierać się wyłącznie na nazwie. W tabeli pozostawiono identyfikację historycznych archiwów; nie używać ich do obecnego zamówienia. Nie mieszać ze starszym eksportem Fusion.
 
 ## Zmiany wariantu A
 
@@ -46,7 +48,7 @@ Numery określają zamierzony interfejs, potwierdzony w PDF; nie stanowią samod
 
 ## Znana rozbieżność opisowa R54
 
-Schemat A1.1 z 18:27 UTC, arkusz 10: **R54 = 2,2 MΩ**. Prowadzący poinformował, że w aktualnym archiwum KiCad pozostaje stary napis 100 kΩ przy symbolu, mimo zgodnej wartości 2,2 MΩ w danych komponentu i BOM. Nie potwierdzono niezależnie zawartości archiwum/BOM. Przed montażem sprawdzić dane i usunąć rozbieżność opisu w kolejnej spójnej wersji dokumentacji; nie utożsamiać samego napisu z faktyczną obsadą.
+Schemat A1.1 z 18:27 UTC, arkusz 10: **R54 = 2,2 MΩ**. Prowadzący poinformował, że w ówczesnym archiwum KiCad pozostaje stary napis 100 kΩ przy symbolu, mimo zgodnej wartości 2,2 MΩ w danych komponentu i BOM. Nie potwierdzono niezależnie zawartości archiwum/BOM. Przed montażem sprawdzić dane i usunąć rozbieżność opisu w kolejnej spójnej wersji dokumentacji; nie utożsamiać samego napisu z faktyczną obsadą.
 
 ## Osobny moduł LED
 
