@@ -1,6 +1,6 @@
 # HighBeam B2 — wydanie prototypowe sterownika
 
-Stan: 2026-12-27. Prowadzący wydał kompletną rewizję B2 o 13:11 UTC po zatwierdzeniu przez właściciela przymiarki STEP. To zgłoszone wydanie CAD/CAM do wykonania prototypu, nie niezależny audyt ani potwierdzenie zamówienia, montażu lub pomiarów. Aktualizacja Git nie zmienia CAD/CAM.
+Stan: 2027-01-01. Prowadzący wydał kompletną rewizję B2 27.12.2026 o 13:11 UTC po zatwierdzeniu przez właściciela przymiarki STEP. Niezależna kontrola CAM z 31 grudnia potwierdziła zgodność końcowego ZIP-u z projektem, bez potwierdzenia zamówienia, montażu lub pomiarów. Aktualizacja Git nie zmienia CAD/CAM.
 
 ## Identyfikacja plików (27 grudnia, UTC)
 
@@ -17,7 +17,7 @@ Stan: 2026-12-27. Prowadzący wydał kompletną rewizję B2 o 13:11 UTC po zatwi
 
 - B1 wydano 26 grudnia o 18:35 UTC (KiCad, Gerber, interaktywny HTML) po ponownym projekcie layoutu A1.2. Właściciel zaakceptował sposób trasowania i podgląd HTML, później stwierdził niedopasowanie rozmiaru do obudowy.
 - B2: maksymalna miniaturyzacja na prośbę właściciela; 94 × 49 mm zamiast 115,6 × 56 mm (redukcja powierzchni obwiedni ok. 28,9%). FR-4 czterowarstwowy, 1,2 mm, cztery otwory Ø4,5 mm, rozstaw 82,7 × 37,7 mm. J1 pionowo centralnie na górnej stronie; J2 na dłuższej krawędzi. L1/L2 na spodzie: wg prowadzącego ok. 9 mm wolnej przestrzeni poniżej laminatu plus luz montażowy. Właściciel potwierdził dopasowanie modelu do obudowy o 12:52 UTC; nie jest to potwierdzenie fizycznego złożenia.
-- W finalnym B2 prowadzący raportuje dokończenie trasowania przy zachowaniu rozmieszczenia, 16 dodatkowych równoległych przelotek w torach mocy, przywrócenie logo DustWorx i napisu HIGHBEAM. Raportowane: ERC=0, DRC=0, 0 otwartych połączeń, 0 rozbieżności względem schematu, ciągłość miedzi 105/105 sieci i brak wykrytych kolizji modeli. Nie prowadzono niezależnego audytu ZIP/CAM ani kontroli fizycznej.
+- W finalnym B2 prowadzący raportuje dokończenie trasowania przy zachowaniu rozmieszczenia, 16 dodatkowych równoległych przelotek w torach mocy, przywrócenie logo DustWorx i napisu HIGHBEAM. Raportowane: ERC=0, DRC=0, 0 otwartych połączeń, 0 rozbieżności względem schematu, ciągłość miedzi 105/105 sieci i brak wykrytych kolizji modeli. 31 grudnia wykonano niezależny ponowny eksport i porównanie CAM/DRC. Nie przeprowadzono kontroli sprzętu; [raport](kontrola-cam-2026-12-31.md) opisuje zakres sprawdzenia.
 
 ## Interfejs i dalsze sprawdzenia
 
@@ -26,10 +26,10 @@ Według projektu oraz etykiet eksportu podglądu końcowej B2 (niezależna kontr
 | Złącze | Zamierzony pinout |
 | --- | --- |
 | J1 Amphenol ATM15-3P-BM04 | 1 VBAT (+12 V), 2 GND, 3 PWM_WIRE |
-| J2 sterownika ↔ J3 modułu LED | 1 LED_A, 2 LED_K, 3 TS, 4 TS_RET |
+| J2 sterownika ↔ J1 modułu LED (wcześniej J3) | 1 LED_A, 2 LED_K, 3 TS, 4 TS_RET |
 
-Przed zamówieniem potwierdzić konkretny komplet B2, warstwy, CAM/wiercenia, przypisania fizycznych pinów złącza, aktualny BOM (w tym R54), mechanikę mated złączy, dostęp montażowy i zapas dla L1/L2 pod płytką. Zweryfikować nową wersję w zakresie wymagań trasowania i obciążenia krytycznych torów; samo zgłoszenie ERC/DRC nie potwierdza zgodności z IPC ani pomiarów sprzętowych. Brak potwierdzonego zamówienia.
+Zgodność końcowego CAM z projektem potwierdzona. Przed zwolnieniem zamówienia potwierdzić parametry fabryki, przypisania fizycznych pinów złączy, aktualny BOM (w tym R54), mechanikę połączonych złączy, dostęp montażowy i zapas dla L1/L2 pod płytką. Zweryfikować nową wersję w zakresie wymagań trasowania i obciążenia krytycznych torów; samo zgłoszenie ERC/DRC nie potwierdza zgodności z IPC ani pomiarów sprzętowych. Brak potwierdzonego zamówienia.
 
-Sterownik pozostaje w KiCad, do mechaniki importować STEP do Fusion, a do przeglądu layoutu używać HTML. Konwersja skanu siatkowego została odłożona na życzenie właściciela. Osobny aluminiowy moduł LED projektuje właściciel w Fusion; nie oznaczać jako wydanie produkcyjne B2. Konstrukcja maskownicy/kształtowanie wiązki są badanym wariantem mechaniczno-optycznym, nie zatwierdzonym rozwiązaniem.
+Sterownik pozostaje w KiCad, do mechaniki importować STEP do Fusion, a do przeglądu layoutu używać HTML. Konwersja skanu siatkowego została odłożona na życzenie właściciela. Osobny aluminiowy moduł LED projektuje właściciel w Fusion; jego skorygowany CAM z 31 grudnia przeszedł kontrolę i został przekazany jako odrębny ZIP prototypowy. Nie jest częścią wydania sterownika B2. [Raport](kontrola-cam-2026-12-31.md). Konstrukcja maskownicy/kształtowanie wiązki są badanym wariantem mechaniczno-optycznym, nie zatwierdzonym rozwiązaniem.
 
 [Aktualny status](status.md) · [Plan](plan-opracowania.md) · [Wymagania](wymagania.md).

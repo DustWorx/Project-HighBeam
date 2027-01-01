@@ -1,12 +1,12 @@
 # Status projektu HighBeam
 
-Aktualizacja: 2026-12-27. Właściciel podejmuje decyzje projektowe; projektant przygotowuje warianty, obliczenia i realizację. Publikowanie postępów w Git jest autoryzowane.
+Aktualizacja: 2027-01-01 (wyniki kontroli z 31 grudnia 2026). Właściciel podejmuje decyzje projektowe; projektant przygotowuje warianty, obliczenia i realizację. Publikowanie postępów w Git jest autoryzowane.
 
 [Plan opracowania lampy](plan-opracowania.md) opisuje pełny proces i podział odpowiedzialności. [Przekazanie A1 z 23 grudnia](handoff-a1-2026-12-23.md) opisuje pakiety, źródła ustaleń, zakres aktualizacji dokumentacji i dalszą pracę.
 
 ## Bieżący etap
 
-**B2: aktualne wydanie prototypowe według prowadzącego, 27 grudnia o 13:11 UTC.** Właściciel zaakceptował przymiarkę STEP 94 × 49 mm o 12:52 UTC. J1 pionowo na środku górnej strony, J2 na dłuższej krawędzi; L1/L2 pod płytką wymagają ok. 9 mm przestrzeni plus luz. Raportowane ERC/DRC bez błędów, 0 otwartych połączeń, 105/105 sieci ciągłych. [Karta B2](wydanie-b2.md) rozróżnia finalne pliki od roboczych z 12:41 UTC. B1 po zaakceptowaniu layoutu okazała się zbyt duża do obudowy i jest historyczna. Brak potwierdzenia zamówienia lub prób sprzętowych.
+**B2: aktualne wydanie prototypowe według prowadzącego, 27 grudnia o 13:11 UTC.** Właściciel zaakceptował przymiarkę STEP 94 × 49 mm o 12:52 UTC. J1 pionowo na środku górnej strony, J2 na dłuższej krawędzi; L1/L2 pod płytką wymagają ok. 9 mm przestrzeni plus luz. Raportowane ERC/DRC bez błędów, 0 otwartych połączeń, 105/105 sieci ciągłych. [Karta B2](wydanie-b2.md) rozróżnia finalne pliki od roboczych z 12:41 UTC. B1 po zaakceptowaniu layoutu okazała się zbyt duża do obudowy i jest historyczna. 31 grudnia niezależnie odtworzono CAM z końcowego projektu B2 i sprawdzono jego zgodność z przekazanym ZIP-em. Osobny moduł LED po poprawkach przeszedł kontrolę z netlistą ODB++; [raport i identyfikacja pakietów](kontrola-cam-2026-12-31.md). Brak potwierdzenia zamówienia lub prób sprzętowych.
 
 **A1.2 – rekomendacja produkcji wycofana 2026-12-26. Nie zamawiać sterownika na podstawie obecnych Gerberów A1.2.** Właściciel zakwestionował prowadzenie ścieżek, zwężenia, pola miedzi i połączenia oraz zlecił przeprojektowanie PCB według IPC lub równoważnych wytycznych projektowych. Prowadzący potwierdził wstrzymanie i przebudował sterownik (B1, następnie B2). A1.1 jest historyczna, nie stanowi wariantu do zamówienia zamiast A1.2; blokada A1 z 23 grudnia pozostaje w mocy.
 
@@ -20,9 +20,9 @@ Aktualizacja: 2026-12-27. Właściciel podejmuje decyzje projektowe; projektant 
 | A0: architektura i punkt pracy | Historyczna podstawa A1 | [Opis A0](elektronika-a0.md) |
 | A1: PWM, ochrona i stopień mocy | Zrealizowane w projekcie CAD; weryfikacja dynamiczna i sprzętowa otwarta | Robocze analizy: [PWM](odbiornik-pwm-a1.md), [termika](termika-a1.md), [stopień mocy](stopien-mocy-a1.md). |
 | Schemat i PCB sterownika | B2 – projekt miniaturyzowany po B1 | Według prowadzącego schemat i komponenty zachowane; finalna kontrola ERC/DRC, 0 otwartych połączeń i 105/105 sieci. |
-| Pakiet produkcyjny prototypu sterownika | B2 – wydanie zgłoszone przez prowadzącego | HighBeam_B2_KiCad.zip i HighBeam_B2_Gerber.zip, 27.12 o 13:11 UTC. Robocze B2 (12:41 UTC) zawiera 9 otwartych połączeń; nie zamawiać. |
+| Pakiet produkcyjny prototypu sterownika | B2 – CAM zweryfikowany niezależnie 31.12 | HighBeam_B2_KiCad.zip i HighBeam_B2_Gerber.zip, 27.12 o 13:11 UTC; zgodność 11 plików warstw i wierceń po ponownym eksporcie, DRC 0. Robocze B2 (12:41 UTC) zawiera 9 otwartych połączeń; nie zamawiać. |
 | Mechanika i modele 3D sterownika | Przymiarka modelu B2 zaakceptowana | 94 × 49 mm, rozstaw otworów 82,7 × 37,7 mm. Fizyczny montaż, prześwity i uszczelnienie pozostają do potwierdzenia. |
-| Osobna płytka LED (Fusion, MCPCB) | Layout właściciela w końcowej weryfikacji | J3 po stronie LED. Brak potwierdzonego aktualnego CAM, DRC i mechaniki do produkcji. |
+| Osobna płytka LED (Fusion, MCPCB) | Skorygowany CAM zweryfikowany 31.12, kandydat do prototypu | HighBeam_LED_CAM_JLCPCB_2026-12-31.zip; 13/13 sieci, 32/32 pady, 22 otwory NPTH; RT1 poza optyką. J1 modułu LED (historycznie J3) zgodne elektrycznie z J2 B2. BOM XP-G3 wymaga uzgodnienia z wybranym XP-G4; fizyczna wiązka, dopasowanie i testy otwarte. |
 | Prototyp i pomiary | Niepotwierdzone wykonanie / pomiary | Pierwsze uruchomienie z ograniczeniem prądu, PWM, termika, awarie i pomiary zakłóceń. |
 | Wersja końcowa | Niezwolniona | Potwierdzone próby, spójne pliki i karta ECU. |
 
@@ -48,17 +48,18 @@ Aktualizacja: 2026-12-27. Właściciel podejmuje decyzje projektowe; projektant 
 | 2026-12-23 | Kompaktowy projekt PCB w KiCad, złącze wyjściowe JST S4B-PH-K-S (LF)(SN) | Aktualna baza do wykonania prototypu; nie używać starszego eksportu Fusion jako zamiennika. |
 | 2026-12-23 | Na górze HIGHBEAM i znak DustWorx, spód bez napisów; pełna obsada modeli 3D | Ostatni eksport Gerber po zmianie nadruku; wymagane dopracowanie modeli geometrycznych, zwłaszcza J1. |
 | 2026-12-24 | Wariant A: PCB nie zamówiono. Korekta numeracji i ścieżek J1 przy zachowaniu pinoutu wiązki, przesunięcie H1 o 16 mm. | Wydanie z 23 grudnia wstrzymane; prowadzący wydał poprawioną A1.1. |
-| 2026-12-24 | J3 na tej samej stronie aluminiowej płytki co LED; właściciel projektuje płytkę w Fusion. | Osobny moduł LED w trakcie końcowej weryfikacji, nie oznaczać jako gotowy CAM. |
+| 2026-12-24 | Złącze modułu na tej samej stronie aluminiowej płytki co LED; właściciel projektuje płytkę w Fusion. | Wczesne oznaczenie J3; aktualny eksport 31.12 nazywa złącze modułu J1. |
 | 2026-12-25 | J1 Amphenol ATM15-3P-BM04 i obrys 115,6 × 56 mm. | Wydanie A1.2; poprzednie rewizje historyczne. |
 | 2026-12-26 | Odrzucenie layoutu A1.2, zlecenie ponownego projektu według IPC lub równoważnych wytycznych. | Rekomendacja produkcji wycofana; ponowna weryfikacja i raport wymagane. |
 | 2026-12-26 | Akceptacja layoutu B1; podgląd HTML jako standard dokumentacji. | B1 historyczna po stwierdzeniu niedopasowania obrysu. |
 | 2026-12-27 | Minimalny obrys, J1 pionowo centralnie u góry, J2 na długiej krawędzi. Akceptacja STEP 94 × 49 mm. | B2 do prototypowania według raportu prowadzącego; pomiary i montaż niepotwierdzone. |
 | 2026-12-27 | Sterownik w KiCad, mechanika przez STEP w Fusion, podgląd HTML; konwersja skanu odłożona. | Nie wznawiać konwersji skanu bez decyzji właściciela. |
+| 2026-12-31 | Właściciel poprawił moduł LED po uwagach o RT1 i połączeniu złącza. | Zweryfikowany odrębny CAM prototypowy; [kontrola i warunki uruchomienia](kontrola-cam-2026-12-31.md). |
 
 ## Najbliższy rezultat prac
 
-1. Przed zamówieniem sterownika potwierdzić spójny komplet końcowej B2, a nie robocze archiwa, oraz raport kontroli, pinout J1, krytyczne tory, aktualny BOM/R54 i fizyczne prześwity złączy oraz L1/L2. Zob. [karta B2](wydanie-b2.md). Wstrzymane A1 i A1.2 oraz historyczne A1.1/B1 nie są zamiennikami.
-2. Osobna płytka LED: aktualny CAM z Fusion, sprawdzenie J2–J3, mechaniki, DRC i technologii MCPCB. Właściciel rozważa maskownicę i ukierunkowanie światła; nie wybrano finalnej geometrii optycznej. Wyjściowym odniesieniem nadal jest szeroki rozsył bez optyki.
+1. Korzystać wyłącznie z końcowej B2 (27.12, 13:11 UTC) oraz osobnego skorygowanego CAM LED (31.12). Kontrola zgodności plików wykonana; przed zwolnieniem produkcji potwierdzić rzeczywiste parametry zamówienia, aktualny BOM, fizyczne piny i prześwity złączy oraz L1/L2. Wstrzymane A1 i A1.2 oraz historyczne A1.1/B1 nie są zamiennikami.
+2. Moduł LED: w JLCPCB potwierdzić aluminium, 1 warstwę miedzi, 1,6 mm, 1 oz, a w zakupach właściwy XP-G4. Skontrolować fizyczną wiązkę J2 sterownika–J1 modułu, dopasowanie soczewek Carclo 10 mm i działanie termiki przed próbą 20 W. [Kontrola CAM](kontrola-cam-2026-12-31.md). Finalny zestaw i rozsył optyki pozostają do prób.
 3. Po montażu: uruchomienie stanowiskowe oraz pomiary prądu, PWM, przerwy LED, rozruchu, ograniczania termicznego i restartu; następnie próby z ECU i mechaniką.
 4. Uzupełnić wyniki, status i dokumentację wraz z faktyczną wersją plików. Po próbach wydać kartę interfejsu ECU.
 
@@ -71,4 +72,4 @@ Aktualizacja: 2026-12-27. Właściciel podejmuje decyzje projektowe; projektant 
 - Obudowa, radiator, montaż, moduł LED oraz końcowe nastawy trzech trybów jasności.
 - Właściciel potwierdził 24 grudnia przed korektą, że PCB nie zamówił. Brak późniejszego potwierdzenia zamówienia lub zmontowanego i sprawdzonego prototypu; A1.2 wycofano, B2 wydano.
 
-Aktualizacja dokumentacji została wykonana na podstawie raportów z prac projektowych i metadanych przekazanych paczek. Nie oznacza ponownego wykonania ERC/DRC, niezależnej kontroli plików binarnych ani pomiarów.
+Wydania historyczne opisano na podstawie raportów i metadanych. Kontrolę 31 grudnia wykonano niezależnie na końcowych plikach B2 i skorygowanym eksporcie LED; jej dokładny zakres znajduje się w [raporcie](kontrola-cam-2026-12-31.md). Nie oznacza to walidacji fizycznej ani pomiarów sprzętowych.
